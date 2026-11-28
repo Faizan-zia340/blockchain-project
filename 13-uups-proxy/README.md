@@ -1,5 +1,7 @@
 # Assignment 13 — UUPS Proxy (Upgradeable contract)
 
+**Status: DONE — run ho gaya (2026-11-28), tests pass**
+
 UUPS (Universal Upgradeable Proxy Standard, EIP-1822): proxy contract user ke saamne hota hai, implementation contract peeche hota hai. Upgrade karne par implementation badal jata hai, proxy address aur storage wahi rehte hain.
 
 ## Files
@@ -39,6 +41,16 @@ forge install OpenZeppelin/openzeppelin-contracts@v5.4.0
 - Upgrade ke baad Proxy number: **100** (state safe hai — data nahi badla)
 - Proxy address: **wahi** (upgrade ke baad bhi same address)
 - Proxy number (after increment): **101** (V2 ka naya function kaam kar raha hai)
+
+## Result (2026-11-28, anvil chain 31337)
+
+- BoxV1 implementation: 0x8A791620dd6260079BF849Dc5567aDC3F2FdC318
+- Proxy: 0x610178dA211FEF7D417bC0e6FeD39F05609AD788
+- BoxV2 implementation: 0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0
+- Test 1 — Proxy number (after initialize): 42 ✅
+- Test 2 — Proxy number (after setNumber): 100 ✅
+- Test 3 — Proxy number (after upgrade): 100 ✅, address wahi ✅
+- Test 4 — Proxy number (after increment): 101 ✅
 
 ## Samajhna
 
