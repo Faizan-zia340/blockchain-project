@@ -1,5 +1,7 @@
 # Assignment 12 — delegatecall()
 
+**Status: DONE — run ho gaya (2026-11-28), tests pass**
+
 `delegatecall()` `call()` jaisa hai, lekin farq ye hai: **code dusre contract ka chalta hai, lekin storage aur msg.sender CALLER ke hote hain**. Isi liye proxy contracts mein use hota hai.
 
 ## Files
@@ -19,6 +21,13 @@
 
 - Proxy number: **42**, Logic number: **0** (number Proxy ke storage mein badla, Logic ke mein nahi)
 - Proxy message: **"Hello"**, Logic message: **""** (khali)
+
+## Result (2026-11-28, anvil chain 31337)
+
+- Logic: 0x5FC8d32690cc91D4c39d9d3abcBD16989F875707
+- Proxy: 0x0165878A594ca255338adfa4d48449f69242Eb8F
+- Test 1 — Proxy number: 42 ✅, Logic number: 0 ✅
+- Test 2 — Proxy message: Hello ✅, Logic message: (khali) ✅
 
 ## Samajhna
 
