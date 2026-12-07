@@ -36,7 +36,7 @@ forge install smartcontractkit/chainlink-brownie-contracts@1.1.1
 @chainlink/contracts/=lib/chainlink-brownie-contracts/contracts/
 ```
 
-Note: Patrick ke original code mein ReentrancyGuard ka purana import tha (`security/ReentrancyGuard.sol`). Yahan OZ v5 wala path hai (`utils/ReentrancyGuard.sol`), taake foundry-signing (OZ v5.4.0) mein chale.
+Note: Patrick ke original code mein ReentrancyGuard ka purana import tha (`security/ReentrancyGuard.sol`). Yahan OZ v5 wala path hai (`utils/ReentrancyGuard.sol`), taake foundry-signing (OZ v5.4.0) mein chale. Do aur fix bhi OZ v5 ke liye hain: pragma `0.8.19` ki jagah `^0.8.19` (OZ v5 ko 0.8.20+ chahiye), aur DSC constructor mein `Ownable(msg.sender)` (OZ v5 mein owner dena zaroori hai).
 
 ## Run karna
 
