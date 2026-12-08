@@ -19,7 +19,7 @@ Final-year BSCS student, FUUAST Karachi. SMIT course: Blockchain & Smart Contrac
 | 11 | call() (Low-Level Call) | DONE, run ho gaya (2026-11-28) |
 | 12 | delegatecall() | DONE, run ho gaya (2026-11-28) |
 | 13 | UUPS Proxy (Upgradeable contract) | DONE, run ho gaya (2026-11-28) |
-| 14 | Stable Coin (Patrick Collins) | Code ready, DSCEngine (Lesson 12), 50 tests verify ho gaye |
+| 14 | Stable Coin (Patrick Collins) | DONE, 50 tests pass (2026-12-07) |
 
 ## Setup
 

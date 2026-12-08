@@ -85,7 +85,7 @@
 
 ## 14 — Stable Coin (Patrick Collins)
 
-- Status: Code ready, Patrick Collins Lesson 12 (DeFi Stablecoin) se, tests verify ho gaye (2026-12-05)
+- Status: DONE, 50 tests pass (2026-12-07, Faizy ki machine par)
 - Files: DSCEngine.sol, DecentralizedStableCoin.sol, libraries/OracleLib.sol
-- Result: Patrick ke repo mein 50 tests pass, 0 fail (unit + fuzz + invariant, mint, burn, redeem, liquidation sab)
+- Result: 50 tests pass, 0 fail, OracleLib 3, DSC token 4, DSCEngine 41, invariant 2 (fuzz, 4096 calls har aik)
 - Design: 1 DSC = 1 dollar; $200 collateral (WETH/WBTC), $100 DSC mint; health factor 1 se neeche gaya to liquidation (10% bonus); price Chainlink se.

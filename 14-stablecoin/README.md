@@ -1,6 +1,6 @@
 # Assignment 14 — Stable Coin (Patrick Collins)
 
-**Status: Code ready, Patrick Collins Lesson 12 (DeFi Stablecoin) se, tests verify ho gaye (2026-12-05)**
+**Status: DONE, 50 tests pass (2026-12-07)**
 
 Apna decentralized stablecoin banana: DSCEngine, DAI jaisa system. User WETH/WBTC collateral jama karta hai, uske against dollar-pegged DSC mint karta hai. Koi company nahi, sirf smart contract chalata hai.
 
