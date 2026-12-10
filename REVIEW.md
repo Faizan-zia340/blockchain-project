@@ -41,11 +41,11 @@
 
 ## 7 — Multisig Wallet
 
-- Status: ETH test DONE, token test ka fix baaki hai
-- Files: SimpleMultiSigWallet.sol, TestToken.sol
+- Status: DONE, Foundry test 2/2 pass (2026-12-10)
+- Files: SimpleMultiSigWallet.sol, TestToken.sol, SimpleMultiSigWallet.t.sol
 - Wallet (Remix VM): 0xEf9f1ACE83dfbB8f559Da621f4aEA72C6EB10eBf (owners 3, threshold 2)
 - TestToken (Remix VM): 0x688c0611a5691B7c1F09a694bf4ADfb456a58Cf7
-- Result: ETH test, 0.5 ETH wallet se recipient ko gaya (2 owners ne confirm kiya). Token test mein sirf 0.1953125 TEST gaya tha, 50 TEST ki jagah, calldata ghalat tha, tx #3 se theek karna baaki hai.
+- Result: ETH test, 0.5 ETH wallet se recipient ko gaya (2 owners ne confirm kiya). Token test, 50 TEST bilkul sahi gaye, Foundry test mein (Remix wali calldata ghalti ka fix: abi.encodeWithSignature se calldata banta hai, haath se nahi).
 
 ## 8 — EIP-191 (Personal Sign)
 

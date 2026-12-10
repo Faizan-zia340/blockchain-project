@@ -12,7 +12,7 @@ Final-year BSCS student, FUUAST Karachi. SMIT course: Blockchain & Smart Contrac
 | 04 | ERC Standards | ERC20 DONE; Kirdar issues baaki (v2 bug, v3 dead) |
 | 05 | Foundry (environment, testing, deployment) | DONE |
 | 06 | Lottery Contract | DONE, 4 raffles fulfilled; 4-player redraw PARKED |
-| 07 | Multisignature Wallet | Remix version PASSED; Sepolia deploy pending |
+| 07 | Multisignature Wallet | DONE, Foundry test 2/2 pass (2026-12-10) |
 | 08 | EIP-191 (Signed Data Standard) | Demo ready |
 | 09 | EIP-712 (Typed Structured Data Signing) | — |
 | 10 | EIP-3009 (Transfer With Authorization) | DONE, Sepolia USDC transfer, signer zero gas |
