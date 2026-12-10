@@ -19,7 +19,7 @@ Final-year BSCS student, FUUAST Karachi. SMIT course: Blockchain & Smart Contrac
 | 11 | Low-Level Call | DONE, run ho gaya (2026-11-28) |
 | 12 | Delegated Call | DONE, run ho gaya (2026-11-28) |
 | 13 | UUPS Proxy | DONE, run ho gaya (2026-11-28) |
-| 14 | Wrapped Ethereum | Code ready, Sepolia deploy (MetaMask) baaki hai |
+| 14 | Wrapped Ethereum | DONE, Sepolia deployed (2026-12-10) |
 | 15 | Stablecoins by Patrick Collins | DONE, 50 tests pass (2026-12-07) |
 | 16 | Custom Stable Coin | NOT STARTED |
 | 17 | Chainlink CCIP | NOT STARTED |

@@ -89,3 +89,11 @@
 - Files: DSCEngine.sol, DecentralizedStableCoin.sol, libraries/OracleLib.sol
 - Result: 50 tests pass, 0 fail, OracleLib 3, DSC token 4, DSCEngine 41, invariant 2 (fuzz, 4096 calls har aik)
 - Design: 1 DSC = 1 dollar; $200 collateral (WETH/WBTC), $100 DSC mint; health factor 1 se neeche gaya to liquidation (10% bonus); price Chainlink se.
+
+## Wrapped Ethereum — screenshot list #14
+
+- Status: DONE, Sepolia deployed (2026-12-10)
+- Files: WETH9.sol, WETH9.t.sol, deploy-weth.js
+- Contract: 0x41a9DE0Acd58a09119B206ef3A2aBBF4ba9Cd98b (deployer Account 2)
+- Deposit tx: 0xef251400eaaf3c2b7b8f324d4224d8ec786d09301c977df6238e0bb72a6bf5dc
+- Result: 0.01 ETH deposit, 0.01 WETH balance; Foundry test 4/4 pass (deposit, withdraw, transfer, receive)
