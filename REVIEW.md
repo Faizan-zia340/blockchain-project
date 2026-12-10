@@ -19,7 +19,7 @@
 
 ## 4 — ERC Standards (ERC20 + ERC721 + Kirdar)
 
-- Status: DONE (code GitHub par hai)
+- Status: ERC20 DONE; Kirdar issues baaki (v2 buyTokens bug, v3 dead, factory Sepolia deploy pending)
 - Files: FaizyToken.sol, LearnERC20Only.sol, LearnERC20Ownable.sol, LearnOwnableOnly.sol, LearnPausableToken.sol, LearnERC721.sol, TokenToNFT.sol, KirdarFactory.sol
 - Sepolia: FaizyToken 0x32Df11F06766d12ed14159EaC18159dA6b64DDb4, LearnERC721 0x70F55B336856e005B5d7827241c0F8C554e3e8be, TokenToNFT v2 0x884467C2fd07a392ba5BE3c224dd18300Dc0b961
 
