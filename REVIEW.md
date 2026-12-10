@@ -49,9 +49,9 @@
 
 ## 8 — EIP-191 (Personal Sign)
 
-- Status: Demo ready, verify() confirm karna baaki hai
-- File: EIP191Verify.sol
-- Test: message "Hello Faizy", signer 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 (test account)
+- Status: DONE, Foundry test 4/4 pass (2026-12-10)
+- File: EIP191Verify.sol, EIP191Verify.t.sol
+- Test: message "Hello Faizy", signer 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 (test account), verify() = true
 
 ## 9 — EIP-712 (Typed Data Sign)
 

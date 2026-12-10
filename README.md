@@ -13,7 +13,7 @@ Final-year BSCS student, FUUAST Karachi. SMIT course: Blockchain & Smart Contrac
 | 05 | Foundry | DONE |
 | 06 | Lottery Contract | DONE, 4 raffles fulfilled; 4-player redraw PARKED |
 | 07 | Multisignature Wallet | DONE, Foundry test 2/2 pass (2026-12-10) |
-| 08 | EIP-191 (Signed Data Standard) | Demo ready |
+| 08 | EIP-191 (Signed Data Standard) | DONE, Foundry test 4/4 pass (2026-12-10) |
 | 09 | EIP-712 (Typed Structured Data Signing) | DONE, demo run ho gaya (2026-12-10) |
 | 10 | EIP-3009 (Transfer With Authorization) | DONE, Sepolia USDC transfer, signer zero gas |
 | 11 | Low-Level Call | DONE, run ho gaya (2026-11-28) |

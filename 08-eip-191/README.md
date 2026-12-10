@@ -1,6 +1,6 @@
 # Assignment 8 — EIP-191 (Signed Data Standard)
 
-**Status: Demo ready, verify() confirm karna baaki hai**
+**Status: DONE, Foundry test 4/4 pass (2026-12-10)**
 
 EIP-191: off-chain message sign karo, on-chain verify karo. `"\x19Ethereum Signed Message:\n32"` prefix se.
 
@@ -16,6 +16,6 @@ EIP-191: off-chain message sign karo, on-chain verify karo. `"\x19Ethereum Signe
 
 Rule: 32-byte message hash ko sign karo, text ko nahi. Foundry: `vm.sign(privKey, ethSignedMessageHash)`. MetaMask `personal_sign` text sign karta hai aur is contract se verify nahi hoga.
 
-**verify() = true, ABHI UNCONFIRMED hai.** Run kar ke result report karna hai.
+**verify() = true, CONFIRMED (2026-12-10, Foundry test 4/4 pass).** testMessageHash, testEthSignedMessageHash, testVerifyTrue, testRecoverSigner — sab pass.
 
 EIP-191 mein message ko hash kar ke Ethereum prefix lagate hain, phir private key se sign karte hain. Contract ecrecover se signer nikalta hai aur check karta hai ke wahi hai jo expected tha.
