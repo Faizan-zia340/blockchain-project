@@ -34,4 +34,12 @@ Patrick Collins Lesson 12 (Foundry DeFi Stablecoin) wale DSCEngine par banaya ha
 
 Test result (Faizy ki machine, 2026-12-10): 4 passed, 0 failed.
 
+## Sepolia deploy (MetaMask Account 2)
+
+1. `foundry-signing` mein `script/deploy-dscv2.js` copy karo, phir `forge build` chalao.
+2. `node script/deploy-dscv2.js` chalao.
+3. Script khud karta hai: DSC deploy, OracleLib deploy + link, engine implementation deploy, proxy deploy + initialize, DSC ownership proxy ko, 0.01 WETH deposit, 5 DSC mint.
+4. WETH: assignment 14 wala `0x41a9DE0Acd58a09119B206ef3A2aBBF4ba9Cd98b`, feed: Sepolia ETH/USD `0x694AA1769357215DE4FAC081bf1f309aDC325306`.
+5. Fee check: mint ke baad owner ke WETH mein $1 worth ETH barhta hai.
+
 Mint par $1 fee is liye hai ke protocol ko kuch income ho, aur fee collateral se kat-ti hai to user ko alag se ETH bhejne ki zaroorat nahi.
