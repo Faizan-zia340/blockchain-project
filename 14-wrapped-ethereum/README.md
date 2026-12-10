@@ -9,13 +9,12 @@ WETH: ETH ko ERC20 token mein wrap karna. ETH khud ERC20 nahi hai, is liye DeFi 
 - `WETH9.sol`, standard Wrapped Ether contract (deposit, withdraw, transfer, approve, transferFrom)
 - `WETH9.t.sol`, Foundry test — deposit, withdraw, transfer, receive (4/4 pass)
 
-## Sepolia deploy (Remix + MetaMask)
+## Sepolia deploy (VS Code + MetaMask Account 2)
 
-1. Remix mein `WETH9.sol` kholo, compile karo.
-2. Deploy panel mein Environment: Injected Provider - MetaMask, Sepolia network, Account 2.
-3. Deploy karo, contract address note karo.
-4. `deposit` par 0.01 ETH bhej kar WETH lo, `balanceOf` se check karo.
-5. `withdraw` se wapas ETH nikalo.
+1. `foundry-signing` mein `src/WETH9.sol` aur `script/deploy-weth.js` copy karo.
+2. `forge build` chalao.
+3. `.env` mein `SEPOLIA_RPC_URL` aur `PRIVATE_KEY` (Account 2) hone chahiye. Private key MetaMask se export kar ke sirf `.env` mein dalo, chat mein kabhi nahi.
+4. `node.exe script/deploy-weth.js` chalao — deploy karega, phir 0.01 ETH deposit kar ke WETH lega.
 
 ## Run result (Foundry, local)
 
