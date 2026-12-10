@@ -97,3 +97,10 @@
 - Contract: 0x41a9DE0Acd58a09119B206ef3A2aBBF4ba9Cd98b (deployer Account 2)
 - Deposit tx: 0xef251400eaaf3c2b7b8f324d4224d8ec786d09301c977df6238e0bb72a6bf5dc
 - Result: 0.01 ETH deposit, 0.01 WETH balance; Foundry test 4/4 pass (deposit, withdraw, transfer, receive)
+
+## 16 — Custom Stable Coin (DSCEngine v2)
+
+- Status: DONE, test pass (2026-12-10, Faizy ki machine par)
+- Files: DSCEngineV2.sol, DecentralizedStableCoin.sol, WETH9.sol, libraries/OracleLib.sol, DSCEngineV2.t.sol
+- Result: 4 passed, 0 failed
+- Design: Patrick Lesson 12 wale DSCEngine par banaya, 2 cheezein custom — UUPS upgradeable (sirf owner upgrade kar sakta hai) aur har mint par $1 worth WETH fee owner ko; fee WETH collateral se kat-ti hai.

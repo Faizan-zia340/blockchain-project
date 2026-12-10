@@ -1,6 +1,6 @@
 # Assignment 16 — Custom Stable Coin (DSCEngine v2)
 
-**Status: Code ready, test karna baaki hai**
+**Status: DONE, test pass hai**
 
 Patrick Collins Lesson 12 (Foundry DeFi Stablecoin) wale DSCEngine par banaya hai, 2 cheezein custom hain: UUPS upgradeable aur $1 mint fee.
 
@@ -31,5 +31,7 @@ Patrick Collins Lesson 12 (Foundry DeFi Stablecoin) wale DSCEngine par banaya ha
 - testHealthFactorOkAfterFee: fee ke baad bhi health factor 1 se upar
 - testMintWithoutFeeCollateralReverts: bina WETH ke mint fail hota hai
 - testOnlyOwnerCanUpgrade: sirf owner upgrade kar sakta hai
+
+Test result (Faizy ki machine, 2026-12-10): 4 passed, 0 failed.
 
 Mint par $1 fee is liye hai ke protocol ko kuch income ho, aur fee collateral se kat-ti hai to user ko alag se ETH bhejne ki zaroorat nahi.
