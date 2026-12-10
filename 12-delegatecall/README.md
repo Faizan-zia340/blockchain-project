@@ -26,4 +26,4 @@
 
 Proxy ne `setNumber(42)` call kiya. Code Logic ka chala, number Proxy ke storage mein likha gaya. Logic ka apna number 0 hi raha. Yehi delegatecall hai: code udhaar, storage apni. Proxy aur Logic ke shared slots (number, message) aik jaise rakhe hain, warna storage corrupt ho sakti hai.
 
-Sir ko batane ke liye (2 lines): `delegatecall` mein dusre contract ka code chalta hai lekin storage hamari hoti hai, is liye proxy upgradeable contracts isi par bante hain. Ghalat use se storage corrupt ho sakti hai, is liye layout same rakhna zaroori hai.
+delegatecall mein dusre contract ka code chalta hai lekin storage hamari hoti hai, is liye proxy upgradeable contracts isi par bante hain. Ghalat use se storage corrupt ho sakti hai, is liye layout same rakhna zaroori hai.

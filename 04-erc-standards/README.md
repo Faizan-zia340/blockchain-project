@@ -22,4 +22,4 @@
 
 Files: FaizyToken.sol, LearnERC20Only.sol, LearnERC20Ownable.sol, LearnOwnableOnly.sol, LearnPausableToken.sol, LearnERC721.sol, TokenToNFT.sol, KirdarFactory.sol. Kirdar frontend/backend laptop par `D:\Bootcamp\Kirdar` mein hain.
 
-Sir ko batane ke liye (2 lines): ERC20 fungible token hai (har token aik jaisa), ERC721 non-fungible hai (har NFT unique). Kirdar mein 5 FAIZY de kar 1 NFT milta hai. Token approve karo, shop transferFrom karta hai, NFT mint hota hai.
+ERC20 fungible token hai (har token aik jaisa), ERC721 non-fungible hai (har NFT unique). Kirdar mein 5 FAIZY de kar 1 NFT milta hai. Token approve karo, shop transferFrom karta hai, NFT mint hota hai.

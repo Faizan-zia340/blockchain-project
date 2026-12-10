@@ -23,4 +23,4 @@ Holder message banata hai (from, to, value, validAfter, validBefore, nonce, aik 
 
 `.env` mein `HOLDER_PRIVATE_KEY` (Account 2) aur `RELAYER_PRIVATE_KEY` (Account 1 ya 3), 64-character private keys, 42-character addresses nahi. `npm install dotenv ethers` phir `node.exe script/eip3009-transfer.js` (WSL mein `node` nahi milta to `node.exe` use karo).
 
-Sir ko batane ke liye (2 lines): EIP-3009 mein token holder aik signed permission deta hai aur relayer usay chain par submit karta hai, holder ko gas nahi dena parta. Maine Sepolia USDC se 1 USDC transfer kiya: signer ne zero gas diya, relayer ne gas diya.
+EIP-3009 mein token holder aik signed permission deta hai aur relayer usay chain par submit karta hai, holder ko gas nahi dena parta. Maine Sepolia USDC se 1 USDC transfer kiya: signer ne zero gas diya, relayer ne gas diya.

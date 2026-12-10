@@ -44,4 +44,4 @@ forge install OpenZeppelin/openzeppelin-contracts@v5.4.0
 
 User hamesha proxy se baat karta hai. Proxy `delegatecall` se implementation ka code chalata hai. Upgrade par sirf implementation badalta hai, proxy ka address aur storage (number = 100) wahi rehte hain. V2 mein `increment` naya hai, lekin purana data (100) safe hai. Storage layout same rakhna zaroori hai, naya variable sirf neeche (end par) add karo, beech mein nahi.
 
-Sir ko batane ke liye (2 lines): UUPS proxy mein user proxy se baat karta hai, proxy delegatecall se implementation ka code chalata hai. Upgrade par sirf implementation badalta hai, address aur data wahi rehte hain.
+UUPS proxy mein user proxy se baat karta hai, proxy delegatecall se implementation ka code chalata hai. Upgrade par sirf implementation badalta hai, address aur data wahi rehte hain.

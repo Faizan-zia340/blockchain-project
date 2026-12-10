@@ -26,4 +26,4 @@ Notes:
 - Token send: to = token contract, value = 0, data = encoded `transfer(recipient, amount)`.
 - Calldata kabhi haath se nahi likhna, Python se verify karo.
 
-Sir ko batane ke liye (2 lines): Multi-sig wallet mein aik transaction tabhi execute hoti hai jab 2-of-3 owners confirm kar dein. Foundry test mein ETH aur 50 TEST dono sahi gaye, 2/2 pass.
+Multi-sig wallet mein aik transaction tabhi execute hoti hai jab 2-of-3 owners confirm kar dein. Foundry test mein ETH aur 50 TEST dono sahi gaye, 2/2 pass.

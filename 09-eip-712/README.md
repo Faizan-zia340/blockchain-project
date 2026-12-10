@@ -36,4 +36,4 @@ forge install OpenZeppelin/openzeppelin-contracts@v5.4.0
 
 EIP-191 mein sirf aik text hash sign hota tha. EIP-712 mein domain + struct dono hash hote hain, is liye signature sirf is contract aur is chain par valid hoti hai (replay nahi ho sakti). Yehi standard USDC ke `transferWithAuthorization` (EIP-3009) mein use hota hai.
 
-Sir ko batane ke liye (2 lines): EIP-712 mein data typed hota hai. Har field ka naam aur type hota hai, is liye wallet mein saaf dikhta hai ke kya sign ho raha hai. Yehi standard EIP-3009 aur permit jaisi cheezon mein use hota hai.
+EIP-712 mein data typed hota hai. Har field ka naam aur type hota hai, is liye wallet mein saaf dikhta hai ke kya sign ho raha hai. Yehi standard EIP-3009 aur permit jaisi cheezon mein use hota hai.

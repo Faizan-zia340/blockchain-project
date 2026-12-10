@@ -13,4 +13,4 @@ Files: FundMe.sol, PriceConverter.sol (Patrick Collins course, Cyfrin Updraft Se
 
 Review se pehle: `forge test` dobara chalana hai.
 
-Sir ko batane ke liye (2 lines): FundMe ek crowdfunding contract hai. Log ETH bhejte hain, Chainlink price feed check karta hai ke minimum USD value poori hai ya nahi. Sirf owner withdraw kar sakta hai, aur withdraw ke waqt Value box khaali hona chahiye.
+FundMe ek crowdfunding contract hai. Log ETH bhejte hain, Chainlink price feed check karta hai ke minimum USD value poori hai ya nahi. Sirf owner withdraw kar sakta hai, aur withdraw ke waqt Value box khaali hona chahiye.

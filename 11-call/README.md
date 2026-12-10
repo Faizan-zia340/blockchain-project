@@ -21,4 +21,4 @@
 - Test 2, Receiver number: 42
 - Test 3, Receiver message: Hello
 
-Sir ko batane ke liye (2 lines): `call()` se hum kisi bhi contract ka function call kar sakte hain aur saath ETH bhi bhej sakte hain. Ye low-level hai, is liye success check karna zaroori hai. Demo mein CallDemo ne Receiver ko ETH bheja aur us ka number aur message set kiya.
+call() se hum kisi bhi contract ka function call kar sakte hain aur saath ETH bhi bhej sakte hain. Ye low-level hai, is liye success check karna zaroori hai. Demo mein CallDemo ne Receiver ko ETH bheja aur us ka number aur message set kiya.

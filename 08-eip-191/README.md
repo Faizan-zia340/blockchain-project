@@ -18,4 +18,4 @@ Rule: 32-byte message hash ko sign karo, text ko nahi. Foundry: `vm.sign(privKey
 
 **verify() = true, ABHI UNCONFIRMED hai.** Run kar ke result report karna hai.
 
-Sir ko batane ke liye (2 lines): EIP-191 mein message ko hash kar ke Ethereum prefix lagate hain, phir private key se sign karte hain. Contract `ecrecover` se signer nikalta hai aur check karta hai ke wahi hai jo expected tha.
+EIP-191 mein message ko hash kar ke Ethereum prefix lagate hain, phir private key se sign karte hain. Contract ecrecover se signer nikalta hai aur check karta hai ke wahi hai jo expected tha.

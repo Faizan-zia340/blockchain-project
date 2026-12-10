@@ -46,4 +46,4 @@ Note: Patrick ke original code mein ReentrancyGuard ka purana import tha (`secur
 
 Kaise kaam karta hai: Deposit (WETH/WBTC jama karo), Mint (collateral ke against DSC), Price feed (Chainlink se dollar price), Liquidation (collateral gir jaye to system khud bech de), Redeem/Burn (DSC wapas do, collateral wapas lo). Sone (PAXG) par bhi yehi tareeqa lagta hai, PAXG collateral banao, DSC mint karo.
 
-Sir ko batane ke liye (2 lines): DSCEngine mein user ETH/BTC collateral jama kar ke dollar-pegged DSC mint karta hai. System over-collateralized hai, health factor 1 se neeche jaye to liquidation ho jati hai, isi se peg bachta hai.
+DSCEngine mein user ETH/BTC collateral jama kar ke dollar-pegged DSC mint karta hai. System over-collateralized hai, health factor 1 se neeche jaye to liquidation ho jati hai, isi se peg bachta hai.

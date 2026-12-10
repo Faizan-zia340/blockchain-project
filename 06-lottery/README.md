@@ -27,4 +27,4 @@ Chainlink VRF v2.5 lottery. Player entry fee deta hai, VRF random number deta ha
 
 Files: Raffle.sol, USDCRaffle.sol. `foundry-smart-contract-lottery-cu` (forge test 16/16 pass) aur `foundry-usdc-raffle` laptop par `D:\Bootcamp\foundry\` mein hain.
 
-Sir ko batane ke liye (2 lines): Lottery mein player fee de kar enter karta hai, Chainlink VRF random number deta hai, contract us se winner chunta hai aur prize bhejta hai. ETH aur USDC dono versions live hain aur fulfill ho chuke hain.
+Lottery mein player fee de kar enter karta hai, Chainlink VRF random number deta hai, contract us se winner chunta hai aur prize bhejta hai. ETH aur USDC dono versions live hain aur fulfill ho chuke hain.
