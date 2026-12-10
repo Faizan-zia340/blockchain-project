@@ -55,9 +55,9 @@
 
 ## 9 — EIP-712 (Typed Data Sign)
 
-- Status: Demo ready, run karna baaki hai
+- Status: DONE, demo run ho gaya (2026-12-10, Anvil)
 - Files: EIP712Verify.sol, eip712-demo.js
-- Expected: verify(sahi signature) = true, verify(ghalat) = false, recoverSigner = from
+- Result: verify(sahi signature) = true, verify(ghalat content) = false, recoverSigner = from (0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266)
 
 ## 10 — EIP-3009 (Gasless Transfer)
 
