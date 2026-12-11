@@ -1,6 +1,6 @@
 # Assignment 16 — Custom Stable Coin
 
-**Status: DONE, test pass hai**
+**Status: DONE, Sepolia deployed (2026-12-11), test pass hai**
 
 Patrick Collins Lesson 12 (Foundry DeFi Stablecoin) wale DSCEngine par banaya hai, 2 cheezein custom hain: UUPS upgradeable aur $1 mint fee.
 
@@ -19,6 +19,7 @@ Patrick Collins Lesson 12 (Foundry DeFi Stablecoin) wale DSCEngine par banaya ha
 - `WETH9.sol`, collateral token (assignment 14 wala)
 - `libraries/OracleLib.sol`, stale price check (3 hours timeout)
 - `DSCEngineV2.t.sol`, Foundry test
+- `deploy-dscv2.js`, Sepolia deploy script
 
 ## Run karna
 
@@ -33,6 +34,16 @@ Patrick Collins Lesson 12 (Foundry DeFi Stablecoin) wale DSCEngine par banaya ha
 - testOnlyOwnerCanUpgrade: sirf owner upgrade kar sakta hai
 
 Test result (Faizy ki machine, 2026-12-10): 4 passed, 0 failed.
+
+## Sepolia result (2026-12-11)
+
+- Deployer / owner: `0xEd047aFAdEa547Ba3c78fE066840E55798E578f8`
+- DSC: `0x8b9Beb0f7a6A9f705F8e3aA16FB284ec25A0060e`
+- OracleLib: `0xE095D7032e37b484d8BdA0843c17Dd2a0D18c777`
+- DSCEngineV2 implementation: `0xCc93A470FeBe396c8A5e6fBcc0A30f9b7aA7b68b`
+- DSCEngineV2 proxy: `0x0b1697Cd71C78A3Db87559B4646dF8fB47604cdC`
+- Result: 0.01 WETH deposit, 5 DSC mint, owner ko 0.000692610361190525 WETH fee mili. DSC balance 5.0 hai.
+- Check: DSC ka owner proxy hai, proxy ka owner deployer hai, health factor 1.343 hai.
 
 ## Sepolia deploy (MetaMask Account 2)
 

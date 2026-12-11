@@ -100,9 +100,10 @@
 
 ## 16 — Custom Stable Coin
 
-- Status: DONE, test pass (2026-12-10, Faizy ki machine par)
-- Files: DSCEngineV2.sol, DecentralizedStableCoin.sol, WETH9.sol, libraries/OracleLib.sol, DSCEngineV2.t.sol
-- Result: 4 passed, 0 failed
+- Status: DONE, Sepolia deployed (2026-12-11), test pass (2026-12-10, Faizy ki machine par)
+- Files: DSCEngineV2.sol, DecentralizedStableCoin.sol, WETH9.sol, libraries/OracleLib.sol, DSCEngineV2.t.sol, deploy-dscv2.js
+- Sepolia: DSC 0x8b9Beb0f7a6A9f705F8e3aA16FB284ec25A0060e, OracleLib 0xE095D7032e37b484d8BdA0843c17Dd2a0D18c777, implementation 0xCc93A470FeBe396c8A5e6fBcc0A30f9b7aA7b68b, proxy 0x0b1697Cd71C78A3Db87559B4646dF8fB47604cdC
+- Result: 4 passed, 0 failed. Sepolia par 0.01 WETH deposit, 5 DSC mint, owner ko 0.000692610361190525 WETH fee, DSC balance 5.0, health factor 1.343
 - Design: Patrick Lesson 12 wale DSCEngine par banaya, 2 cheezein custom — UUPS upgradeable (sirf owner upgrade kar sakta hai) aur har mint par $1 worth WETH fee owner ko; fee WETH collateral se kat-ti hai.
 
 ## 17 — Chainlink CCIP

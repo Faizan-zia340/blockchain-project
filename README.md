@@ -21,7 +21,7 @@ Final-year BSCS student, FUUAST Karachi. SMIT course: Blockchain & Smart Contrac
 | 13 | UUPS Proxy | DONE, run ho gaya (2026-11-28) |
 | 14 | Wrapped Ethereum | DONE, Sepolia deployed (2026-12-10) |
 | 15 | Stablecoins by Patrick Collins | DONE, 50 tests pass (2026-12-07) |
-| 16 | Custom Stable Coin | DONE |
+| 16 | Custom Stable Coin | DONE, Sepolia deployed (2026-12-11) |
 | 17 | Chainlink CCIP | NOT STARTED |
 
 Repo folders assignment 01 se 16 tak hain. Assignment 17 ka folder abhi nahi bana.
