@@ -1,4 +1,4 @@
-# Assignment 14 — Wrapped Ethereum (WETH)
+# Assignment 14 — Wrapped Ethereum
 
 **Status: DONE, Sepolia deployed (2026-12-10, MetaMask Account 2)**
 

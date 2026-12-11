@@ -1,4 +1,4 @@
-# Assignment 1 — Blockchain Fundamentals
+# Assignment 1 — Understanding Blockchain Fundamentals
 
 **Status: DONE (theory)**
 

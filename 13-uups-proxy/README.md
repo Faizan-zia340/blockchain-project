@@ -1,4 +1,4 @@
-# Assignment 13 — UUPS Proxy (Upgradeable contract)
+# Assignment 13 — UUPS Proxy
 
 **Status: DONE, run ho gaya (2026-11-28), tests pass**
 

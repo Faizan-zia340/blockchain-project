@@ -1,4 +1,4 @@
-# Assignment 16 — Custom Stable Coin (DSCEngine v2)
+# Assignment 16 — Custom Stable Coin
 
 **Status: DONE, test pass hai**
 

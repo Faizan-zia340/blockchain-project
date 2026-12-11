@@ -24,4 +24,4 @@ Final-year BSCS student, FUUAST Karachi. SMIT course: Blockchain & Smart Contrac
 | 16 | Custom Stable Coin | DONE |
 | 17 | Chainlink CCIP | NOT STARTED |
 
-Repo folders 01-13 aur 14-stablecoin hain (14-stablecoin = assignment 15). 14-wrapped-ethereum aur 16-custom-stablecoin bhi ban gaye hain. 17 ka folder abhi nahi bana.
+Repo folders assignment 01 se 16 tak hain. Assignment 17 ka folder abhi nahi bana.
