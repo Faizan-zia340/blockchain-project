@@ -12,8 +12,8 @@ const erc20Abi = [
   "function drip(address) external"
 ];
 const routerAbi = [
-  "function getFee(uint64,tuple(bytes,bytes,tuple(address,uint256)[],address,bytes)) view returns (uint256)",
-  "function ccipSend(uint64,tuple(bytes,bytes,tuple(address,uint256)[],address,bytes)) payable returns (bytes32)"
+  "function getFee(uint64,tuple(bytes receiver,bytes data,tuple(address token,uint256 amount)[] tokenAmounts,address feeToken,bytes extraArgs)) view returns (uint256)",
+  "function ccipSend(uint64,tuple(bytes receiver,bytes data,tuple(address token,uint256 amount)[] tokenAmounts,address feeToken,bytes extraArgs)) payable returns (bytes32)"
 ];
 
 async function main() {
