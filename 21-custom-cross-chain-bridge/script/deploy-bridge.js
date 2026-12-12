@@ -20,7 +20,7 @@ async function main() {
   const mode = process.argv[2];
   if (mode !== "source" && mode !== "destination") throw new Error("Usage: node deploy-bridge.js source|destination");
   const rpc = mode === "source" ? process.env.SOURCE_RPC_URL : process.env.DESTINATION_RPC_URL;
-  const key = mode === "source" ? process.env.PRIVATE_KEY : process.env.RELAYER_PRIVATE_KEY;
+  const key = mode === "source" ? process.env.PRIVATE_KEY : (process.env.RELAYER_PRIVATE_KEY || process.env.PRIVATE_KEY);
   const provider = new ethers.JsonRpcProvider(rpc);
   const wallet = new ethers.Wallet(key, provider);
   const token = await deploy("BridgeToken", wallet);
