@@ -51,4 +51,4 @@ Total: 2 passed, 0 failed.
 
 ## Sepolia to Amoy stage
 
-A real CCIP transfer of 0.1 CCIP-BnM has been sent from Sepolia to Polygon Amoy. The LINK fee was paid and the Sepolia CCIP-BnM balance decreased from 1 to 0.9. Destination delivery was delayed on the Chainlink side, so the Amoy balance had not increased at the last check. The remaining proof is the destination balance reaching 0.1 CCIP-BnM.
+A real CCIP transfer of 0.1 CCIP-BnM has been completed from Sepolia to Polygon Amoy. The LINK fee was paid, the Sepolia CCIP-BnM balance decreased from 1 to 0.9, and the Amoy CCIP-BnM balance increased to 0.1. Destination delivery took some time on the Chainlink side, but the destination balance was later confirmed.

@@ -53,6 +53,6 @@ Total: 2 passed, 0 failed.
 - Completion by anyone other than the authorized relayer reverts.
 - Bridging zero tokens or to the zero address reverts.
 
-## Pending stage
+## Testnet stage
 
-Deploying the token and bridge contracts on two testnets and running the relayer are still pending. The relayer wallet needs gas on the destination chain.
+The bridge has been deployed on Ethereum Sepolia and Polygon Amoy. A total of 100 bridge tokens were minted on Sepolia. Then 25 tokens were burned on Sepolia, leaving a source balance of 75. The authorized relayer completed transfer ID 1 on Amoy and minted 25 tokens to the receiver. The transfer was marked processed, and replaying the same transfer ID was blocked.
