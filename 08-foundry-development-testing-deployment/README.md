@@ -49,6 +49,6 @@ Forge build passed, and Cast read `getNumber()` as 10 during the local deploymen
 
 - Calling `setNumber(0)` reverts with `FoundryDemo__ZeroNotAllowed`.
 
-## Pending stage
+## Sepolia stage
 
-The deployment script is ready for Sepolia. Running this demo script on Sepolia is still pending. Earlier Sepolia deployments used separate scripts for other assignments.
+The demo contract has been deployed on Sepolia with an initial number of 10. The number was then updated to 42 and read back from Sepolia as 42.

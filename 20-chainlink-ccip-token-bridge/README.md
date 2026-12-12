@@ -49,6 +49,6 @@ Total: 2 passed, 0 failed.
 - Sending zero tokens reverts.
 - Changing the destination allowlist as a non-owner reverts.
 
-## Pending stage
+## Sepolia to Amoy stage
 
-The contract and Foundry tests pass. The real Sepolia to Amoy transfer is still pending. Completion requires checking the source transaction, CCIP message ID, and destination balance without recording wallet or transaction identifiers in this README.
+A real CCIP transfer of 0.1 CCIP-BnM has been sent from Sepolia to Polygon Amoy. The LINK fee was paid and the Sepolia CCIP-BnM balance decreased from 1 to 0.9. Destination delivery was delayed on the Chainlink side, so the Amoy balance had not increased at the last check. The remaining proof is the destination balance reaching 0.1 CCIP-BnM.
