@@ -50,6 +50,6 @@ Total: 2 passed, 0 failed.
 - Invalid token or NFT operations inside a created project revert under their own contract rules.
 - A purchase through the shop reverts without enough token approval.
 
-## Pending stage
+## Sepolia stage
 
-An earlier factory version was tested in a local virtual machine. Deploying this clean version on Sepolia and creating a project through it are still pending.
+The clean factory has been deployed on Sepolia and used to create a project in one transaction. The factory recorded one project for the creator. The created shop received 100,000 FAIZY stock, the creator retained 900,000 FAIZY, and the NFT collection ownership was transferred to the created shop.
