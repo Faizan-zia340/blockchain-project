@@ -57,6 +57,6 @@ Total: 5 passed, 0 failed.
 - An upgrade attempt by a non-owner reverts.
 - A stale price feed reverts through `OracleLib`.
 
-## Pending stage
+## Sepolia stage
 
-An earlier V2 was deployed directly on Sepolia and sent its fee to the owner. The exact V1 to V2 sequence with the fee paid to a treasury is proven by the Foundry tests. Running that exact sequence on Sepolia would require a new proxy deployment and is still pending.
+The exact V1 to V2 sequence has been completed on Sepolia. V1 was deployed behind a proxy, 0.02 WETH was deposited, and 5 DSC were minted with no treasury fee. The same proxy was then upgraded to V2 with the treasury set, preserving the 0.02 WETH collateral and 5 DSC debt. Minting 1 more DSC charged the flat $1 fee to the treasury as 0.000679087171877853 WETH at the live ETH price, leaving 0.019320912828122147 WETH collateral and 6 DSC debt.
