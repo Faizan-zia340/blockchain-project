@@ -51,6 +51,6 @@ Total: 3 passed, 0 failed.
 - Buying tokens without sending ETH reverts.
 - Owner-only withdrawal functions revert for other callers.
 
-## Pending stage
+## Sepolia stage
 
-An earlier marketplace was deployed on Sepolia, but that deployment had a decimals bug in `buyTokens`. The code in this folder is corrected and proven by tests. Deploying this clean version on Sepolia is still pending.
+The clean marketplace has been deployed on Sepolia. The token, NFT, and marketplace contracts were deployed, marketplace stock was funded, and NFT contract ownership was transferred to the marketplace. A buyer approved five FAIZY, bought an NFT, and `ownerOf()` confirmed the buyer as the new NFT owner. The marketplace stock increased by the five-token payment.
