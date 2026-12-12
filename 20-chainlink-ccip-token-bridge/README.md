@@ -1,26 +1,24 @@
-# Assignment 20 — Chainlink CCIP Token Bridge
+# Assignment 20: Chainlink CCIP Token Bridge
 
-**Status: Contract aur Foundry test pass, real Sepolia se Amoy transfer LINK ki wajah se pending**
+## Purpose
 
-## Maqsad
+This assignment sends test tokens between two chains with Chainlink CCIP. The source transaction is traced through the CCIP message ID, and the destination balance is checked.
 
-Chainlink CCIP se test tokens aik chain se doosri chain bhejne hain. Source transaction ko CCIP message ID se trace karke destination balance check karna hai.
+## Use Case
 
-## Use case
-
-User Ethereum Sepolia par CCIP-BnM rakhta hai aur Polygon Amoy par wahi token use karna chahta hai. CCIP source chain par token burn ya lock karta hai, message doosri chain bhejta hai aur destination par token mint ya release hota hai.
+A user holds CCIP-BnM on Ethereum Sepolia and wants to use the token on Polygon Amoy. CCIP burns or locks tokens on the source chain, sends a message to the destination chain, and mints or releases tokens there.
 
 ## Flow
 
-- Sender contract destination chain allowlist check karta hai.
-- Router se LINK fee quote hoti hai.
-- User token aur LINK fee sender contract ko approve karta hai.
-- Sender router ko token aur LINK approve karta hai.
-- Router `ccipSend` chalata hai aur message ID deta hai.
-- CCIP network message destination chain tak le jata hai.
-- Destination wallet mein CCIP-BnM balance check hota hai.
+- The sender contract checks the destination-chain allowlist.
+- The router quotes the LINK fee.
+- The user approves the sender contract to spend the token and LINK fee.
+- The sender contract approves the router to spend the token and LINK.
+- The router runs `ccipSend` and returns a message ID.
+- The CCIP network carries the message to the destination chain.
+- The destination wallet balance is checked for CCIP-BnM.
 
-## Network values
+## Network Values
 
 - Source: Ethereum Sepolia
 - Destination: Polygon Amoy
@@ -28,19 +26,21 @@ User Ethereum Sepolia par CCIP-BnM rakhta hai aur Polygon Amoy par wahi token us
 
 ## Files
 
-- `CCIPTokenSender.sol`, CCIP router se token bhejne wala contract.
-- `CCIPTokenSender.t.sol`, mock router ke saath Foundry test.
-- `send-ccip.js`, Sepolia se Amoy real testnet transfer script.
+- `src/CCIPTokenSender.sol`: contract that sends tokens through the CCIP router.
+- `test/CCIPTokenSender.t.sol`: Foundry tests with a mock router.
+- `script/send-ccip.js`: real testnet transfer script from Sepolia to Amoy.
 
-## Test result
+## Test Result
 
-1. Fee quote value 0.01 LINK rakhi, quote 0.01 LINK aya, result PASS.
-2. Token value 0.1 bheji, message ID mila, result PASS.
-3. Receiver balance check kiya, value 0.1 token hui, result PASS.
-4. User token balance check kiya, value 0.9 token rahi, result PASS.
-5. User LINK balance check kiya, value 0.99 LINK rahi, result PASS.
-6. Destination allowlist ke baghair send try kiya, transaction revert hui, result PASS.
+1. Quote the fee; the quote was 0.01 LINK. Result: PASS.
+2. Send 0.1 token; a message ID was returned. Result: PASS.
+3. Check the receiver balance; it became 0.1 token. Result: PASS.
+4. Check the user token balance; it became 0.9 token. Result: PASS.
+5. Check the user LINK balance; it became 0.99 LINK. Result: PASS.
+6. Try to send without destination allowlist approval; the transaction reverted. Result: PASS.
 
 Total: 2 passed, 0 failed.
 
-## Real transfer stage
+## Real Transfer Stage
+
+The contract and Foundry tests pass. The real Sepolia to Amoy transfer is still pending. Completion requires checking the source transaction, CCIP message ID, and destination balance without recording wallet or transaction identifiers in this README.

@@ -1,39 +1,36 @@
-# Assignment 10 — Multisignature Wallet
+# Assignment 10: Multisignature Wallet
 
-**Status: DONE, Foundry test pass**
+## Purpose
 
-## Maqsad
+This assignment builds a wallet with three owners. A payment executes only after two different owners approve it. One approval is not enough, and a payment can execute only once.
 
-Teen owners wala wallet banana hai jahan payment tab execute ho jab do alag owners approval dein. Aik approval kaafi nahi honi chahiye aur payment sirf aik dafa execute honi chahiye.
+## Use Case
 
-## Use case
-
-Team ya company ke funds aik bande ke control mein nahi hone chahiye. Multi-sig wallet mein paisa tab nikalta hai jab tay shuda owners agree kar dein. Is se aik account hack ho jaye to bhi akela paisa nahi nikal sakta.
+Team or company funds should not be controlled by one person. A multisignature wallet releases funds only when the required owners agree, so one compromised account cannot move the funds alone.
 
 ## Flow
 
-- Wallet teen owners aur threshold 2 ke saath banta hai.
-- Aik owner transaction submit karta hai.
-- Do alag owners transaction confirm karte hain.
-- Sirf aik confirmation par execute revert hota hai.
-- Do confirmations ke baad execute payment bhej deta hai.
-- Wahi transaction dobara execute nahi hoti.
-- Wahi owner do dafa confirm bhi nahi kar sakta.
-- Owner ke ilawa koi submit ya confirm nahi kar sakta.
+- The wallet is created with three owners and a threshold of 2.
+- One owner submits a transaction.
+- Two different owners confirm the transaction.
+- Execution with only one confirmation reverts.
+- After two confirmations, execution sends the payment.
+- The same transaction cannot execute again.
+- The same owner cannot confirm twice.
+- A non-owner cannot submit or confirm a transaction.
 
 ## Files
 
-- `SimpleMultiSigWallet.sol`, multi-sig wallet.
-- `TestToken.sol`, token payment test ke liye chhota ERC-20.
-- `SimpleMultiSigWallet.t.sol`, Foundry test.
+- `src/SimpleMultiSigWallet.sol`: multisignature wallet.
+- `src/TestToken.sol`: small ERC-20 token used for the token payment test.
+- `test/SimpleMultiSigWallet.t.sol`: Foundry tests.
 
 ## Test
 
-Test mein ETH payment, 50 TEST token payment, aik approval par execute revert, duplicate confirmation revert, execute sirf aik dafa aur non-owner ke submit aur confirm revert check hote hain.
+The tests cover an ETH payment, a payment of 50 TEST tokens, rejection with one approval, rejection of a duplicate confirmation, single execution, and rejection of submission or confirmation by a non-owner.
 
 Result: 6 passed, 0 failed.
 
-## Purana Remix test
+## Earlier Remix Test
 
-
-Wahan 0.5 ETH payment 2-of-3 confirmations se execute hui thi.
+The wallet was also tested earlier in Remix, where a 0.5 ETH payment executed after 2-of-3 confirmations.

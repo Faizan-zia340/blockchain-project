@@ -1,32 +1,30 @@
-# Assignment 12 — EIP-712 Typed Structured Data
+# Assignment 12: EIP-712 Typed Structured Data
 
-**Status: DONE, Foundry test pass**
+## Purpose
 
-## Maqsad
+This assignment signs a payment message containing a recipient and an amount. The domain identifies the chain and verifying contract, and the signature is verified on-chain.
 
-Payment message sign karna hai jis mein recipient aur amount hon. Domain chain aur verifying contract ko identify kare aur signature on-chain verify ho.
+## Use Case
 
-## Use case
-
-Wallet mein user ko saaf dikhna chahiye ke wo kis ko kitni payment approve kar raha hai. EIP-712 mein har field ka naam aur type hota hai, is liye blind hash sign nahi karna parta.
+A wallet should clearly show who will receive a payment and how much will be paid. EIP-712 gives every field a name and type, so the user does not sign a blind hash.
 
 ## Flow
 
-- Payment struct mein recipient aur amount hai.
-- Domain mein app ka naam, version, chain ID aur verifying contract address hai.
-- Wallet domain aur payment struct ko mila kar typed data sign karta hai.
-- Contract wahi digest bana kar signer recover karta hai.
-- Amount ya recipient change ho jaye to signature verify nahi hoti.
-- Domain ki wajah se signature doosri chain ya doosre contract par replay nahi hoti.
+- The Payment struct contains `recipient` and `amount`.
+- The domain contains the application name, version, chain ID, and verifying contract.
+- The wallet signs the typed data formed from the domain and Payment struct.
+- The contract rebuilds the same digest and recovers the signer.
+- Changing the amount or recipient makes verification fail.
+- The domain prevents replay on another chain or through another contract.
 
 ## Files
 
-- `EIP712Verify.sol`, payment typed data verify karta hai.
-- `EIP712Verify.t.sol`, Foundry test.
-- `eip712-demo.js`, Anvil par deploy, sign aur verify demo.
+- `src/EIP712Verify.sol`: verifies payment typed data.
+- `test/EIP712Verify.t.sol`: Foundry tests.
+- `script/eip712-demo.js`: Anvil deployment, signing, and verification demo.
 
 ## Test
 
-Test mein sahi payment signature, changed amount par false aur changed recipient par false check hota hai.
+The tests cover a correct payment signature, a changed amount returning false, and a changed recipient returning false.
 
 Result: 3 passed, 0 failed.

@@ -1,43 +1,43 @@
-# Assignment 9 — Decentralized Lottery
+# Assignment 9: Decentralized Lottery
 
-**Status: USDC aur VRF wala hissa Sepolia par done hai. Chainlink Automation register karna baaki hai.**
+## Purpose
 
-## Maqsad
+This assignment builds a lottery where the entry fee is paid in test USDC. After the entry period, Chainlink Automation should start the draw, Chainlink VRF should select the winner, the prize should be paid, and the next round should open.
 
-Lottery contract banana hai jahan entry fee test USDC mein ho, entry period ke baad draw start ho, Chainlink VRF winner choose kare, prize winner ko mile aur next round open ho jaye.
+## Use Case
 
-## Use case
-
-Lottery mein sab se bara sawal ye hota hai ke winner fair tareeqe se choose hua ya nahi. Chainlink VRF random number deta hai jo contract ke owner ke control mein nahi hota. Chainlink Automation waqt poora hone par draw start kar sakta hai.
+The main fairness question in a lottery is whether the winner was selected honestly. Chainlink VRF provides randomness outside the contract owner's control. Chainlink Automation can start the draw when the entry period ends.
 
 ## Flow
 
-- Player pehle USDC approve karta hai.
-- `enterRaffle` entry fee player se contract mein leta hai.
-- Entry period poora hone par `checkUpkeep` true hota hai.
-- Automation `performUpkeep` chalata hai aur contract CALCULATING state mein chala jata hai.
-- Chainlink VRF random word bhejta hai.
-- Contract random word se winner choose karta hai.
-- Winner ko contract ka saara USDC prize milta hai.
-- Players list saaf ho jati hai, state OPEN ho jati hai aur next round shuru ho sakta hai.
+- A player approves USDC spending.
+- `enterRaffle` collects the entry fee into the contract.
+- After the entry period, `checkUpkeep` returns true.
+- Automation calls `performUpkeep`, and the contract enters the CALCULATING state.
+- Chainlink VRF returns a random word.
+- The contract selects a winner from the random word.
+- The winner receives all USDC held by the contract.
+- The player list is cleared, the state returns to OPEN, and the next round can begin.
 
 ## Files
 
-- `USDCRaffle.sol`, USDC lottery contract. Ye Chainlink Automation interface bhi follow karta hai.
-- `USDCRaffle.t.sol`, Foundry test.
-- `Raffle.sol`, ETH wala version.
-- `register-automation.js`, Sepolia par Automation upkeep register karne ki script.
+- `src/USDCRaffle.sol`: USDC lottery contract that follows the Chainlink Automation interface.
+- `test/USDCRaffle.t.sol`: Foundry tests.
+- `src/Raffle.sol`: ETH version of the raffle.
+- `script/register-automation.js`: script for registering the Automation upkeep on Sepolia.
 
 ## Test
 
-Test mein player 3 USDC de kar enter karta hai, waqt se pehle upkeep false hota hai, waqt ke baad true hota hai, draw start hota hai, mock VRF winner deta hai, prize winner ko wapas milta hai aur next round open ho kar dobara entry bhi check hoti hai. Waqt se pehle `performUpkeep` revert bhi check hota hai.
+The tests enter a player with 3 USDC, check that upkeep is false before the interval and true after it, start the draw, fulfill it with a mock VRF coordinator, pay the prize, reopen the round, and enter the next round. Calling `performUpkeep` too early also reverts.
 
 Result: 2 passed, 0 failed.
 
-## Sepolia
+## Sepolia Stage
 
-- Entry fee: 3 USDC
+- Entry fee: 3 USDC.
+- The USDC and VRF parts have been completed on Sepolia, and completed draws returned the raffle to the OPEN state.
+- Earlier draws were started manually with `performUpkeep`.
 
-Dono USDC raffle Sepolia par fulfill ho chuke hain aur state OPEN par wapas aye thay.
+## Pending Stage
 
-## Baaki kaam
+Chainlink Automation registration is still pending. After registration, a draw must be started by Automation without a manual `performUpkeep` call, followed by VRF fulfillment, prize payment, and reopening of the next round.

@@ -1,30 +1,28 @@
-# Assignment 2 — Solidity Programming
+# Assignment 2: Solidity Programming
 
-**Status: DONE, Foundry test pass**
+## Purpose
 
-## Maqsad
+This assignment builds a small contract that stores a value, lets a user update it, and emits an event when it changes. It also explains the difference between reading state and sending a transaction.
 
-Aik chhota contract banana hai jo value store kare, user usay update kare aur change par event emit ho. Is se state parhne aur transaction bhejne ka farq samajh aata hai.
+## Use Case
 
-## Use case
-
-Kisi app ki setting ya counter on-chain rakhna ho to contract value store karta hai. Jab value badalti hai to event se frontend ko pata chal jata hai ke naya data aa gaya hai.
+An application setting or counter can be stored on-chain. When the value changes, an event lets a frontend learn that new data is available.
 
 ## Flow
 
-- Contract deploy hote waqt initial value milti hai.
-- `getValue()` state parhta hai. Ye sirf read hai, is par gas nahi lagti aur blockchain ki state nahi badalti.
-- `updateValue(newValue)` transaction hai. Ye state badalta hai, gas lagti hai aur `ValueUpdated` event emit hota hai.
-- Event mein user, purani value aur nayi value hoti hai.
+- The contract receives an initial value when it is deployed.
+- `getValue()` reads state. A read does not change the blockchain and does not require a transaction.
+- `updateValue(newValue)` sends a transaction. It changes state, uses gas, and emits `ValueUpdated`.
+- The event contains the user, the previous value, and the new value.
 
 ## Files
 
-- `ValueStore.sol`, asal assignment contract.
-- `ValueStore.t.sol`, Foundry test.
-- `LearnTypes.sol`, `IntegerTypes.sol` aur `LearnEnum.sol`, Solidity basics ki practice files.
+- `src/ValueStore.sol`: the main assignment contract.
+- `test/ValueStore.t.sol`: Foundry tests.
+- `src/LearnTypes.sol`, `src/IntegerTypes.sol`, and `src/LearnEnum.sol`: Solidity basics practice files.
 
 ## Test
 
-Test mein initial value check hoti hai, phir user value 10 se 42 karta hai aur event bhi check hota hai.
+The tests check the initial value, update the value from 10 to 42, and verify the emitted event.
 
 Result: 2 passed, 0 failed.

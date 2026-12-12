@@ -1,32 +1,36 @@
-# Assignment 17 — Wrapped Ethereum
+# Assignment 17: Wrapped Ethereum
 
-**Status: DONE, Foundry test aur Sepolia deploy pass**
+## Purpose
 
-## Maqsad
+This assignment deposits ETH and mints the same amount of WETH. Part of the WETH is then burned to withdraw the same amount of ETH.
 
-ETH deposit karke utni hi WETH mint karni hai. Phir kuch WETH burn karke utni hi ETH wapas leni hai.
+## Use Case
 
-## Use case
-
-ETH khud ERC-20 token nahi hai. Bohat se DeFi contracts sirf ERC-20 token lete hain. WETH ETH ko ERC-20 form mein le ata hai, rate hamesha 1 ETH barabar 1 WETH rehta hai.
+ETH itself is not an ERC-20 token, while many DeFi contracts accept only ERC-20 tokens. WETH wraps ETH in ERC-20 form at a fixed rate of 1 ETH to 1 WETH.
 
 ## Flow
 
-- User WETH contract mein ETH deposit karta hai.
-- Contract user ko utni hi WETH de deta hai.
-- User WETH transfer bhi kar sakta hai.
-- Withdraw par WETH burn hoti hai aur ETH wapas milti hai.
-- Seedha ETH bhejne par receive function deposit chala deta hai.
+- A user deposits ETH into the WETH contract.
+- The contract gives the user the same amount of WETH.
+- The user can transfer WETH like an ERC-20 token.
+- Withdrawal burns WETH and returns ETH.
+- Sending ETH directly triggers the receive function, which performs a deposit.
 
-## Test result
+## Files
 
-1. Deposit value 1 ETH rakhi, WETH balance 1 hua, result PASS.
-2. Withdraw value 0.4 ETH rakhi, WETH balance 0.6 raha, result PASS.
-3. Transfer value 0.25 WETH rakhi, doosre user ko 0.25 WETH mili, result PASS.
-4. Seedha ETH value 0.5 bheji, WETH balance 0.5 hua, result PASS.
+- `src/WETH9.sol`: wrapped ETH contract.
+- `test/WETH9.t.sol`: Foundry tests.
+- `script/deploy-weth.js`: Sepolia deployment script.
+
+## Test Result
+
+1. Deposit 1 ETH; the WETH balance became 1. Result: PASS.
+2. Withdraw 0.4 ETH; the WETH balance became 0.6. Result: PASS.
+3. Transfer 0.25 WETH; the other user received 0.25 WETH. Result: PASS.
+4. Send 0.5 ETH directly; the WETH balance became 0.5. Result: PASS.
 
 Total: 4 passed, 0 failed.
 
-## Sepolia result
+## Sepolia Stage
 
-Sepolia deploy ho chuka hai. Wallet address, contract address aur transaction hash yahan nahi likhe gaye.
+The contract was deployed on Sepolia and a deposit was completed. Deployment identifiers are not recorded in this README.

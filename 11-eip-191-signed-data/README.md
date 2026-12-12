@@ -1,31 +1,29 @@
-# Assignment 11 — EIP-191 Signed Data
+# Assignment 11: EIP-191 Signed Data
 
-**Status: DONE, Foundry test pass**
+## Purpose
 
-## Maqsad
+This assignment signs a plain-text message with a wallet and verifies it in a contract by recovering the signer. Changing one word must make the signature fail to match the expected signer.
 
-Plain text message wallet se sign karna hai aur contract mein signer recover karke verify karna hai. Aik word change ho jaye to signature expected signer se match nahi honi chahiye.
+## Use Case
 
-## Use case
-
-Login ya ownership proof ke liye user message sign karta hai. Password bhejne ki zaroorat nahi hoti. Contract signature se signer ka address nikal kar check kar leta hai ke message asal wallet ne sign kiya tha.
+A user can prove wallet ownership or log in by signing a message instead of sending a password. The contract recovers the signer from the signature and checks that the message came from the expected wallet.
 
 ## Flow
 
-- Message plain text hai, jaise `Hello Faizy`.
-- Wallet EIP-191 prefix ke saath message sign karta hai. Prefix mein message ki length bhi hoti hai.
-- Contract wahi hash dobara banata hai.
-- `ecrecover` signature se signer ka address nikalta hai.
-- Recovered address expected signer se match kare to signature sahi hai.
-- Message mein aik word change ho jaye to recovered address match nahi karta.
+- The message is plain text, such as `Hello Faizy`.
+- The wallet signs the message with the EIP-191 prefix, which includes the message length.
+- The contract rebuilds the same hash.
+- `ecrecover` extracts the signer from the signature.
+- The signature is valid when the recovered signer matches the expected signer.
+- Changing one word in the message makes the recovered signer fail to match.
 
 ## Files
 
-- `EIP191Verify.sol`, plain text aur message hash dono verify karta hai.
-- `EIP191Verify.t.sol`, Foundry test.
+- `src/EIP191Verify.sol`: verifies plain-text messages and message hashes.
+- `test/EIP191Verify.t.sol`: Foundry tests.
 
 ## Test
 
-Test mein purana message hash vector, plain text wallet signature, signer recovery aur changed word par verify false check hota hai.
+The tests cover the earlier message-hash vector, a plain-text wallet signature, signer recovery, and a changed word returning false during verification.
 
 Result: 6 passed, 0 failed.

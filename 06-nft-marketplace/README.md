@@ -1,38 +1,36 @@
-# Assignment 6 — NFT Marketplace
+# Assignment 6: NFT Marketplace
 
-**Status: Foundry test pass. Saaf version ka Sepolia deploy baaki hai.**
+## Purpose
 
-## Maqsad
+This assignment builds a minting marketplace. A user approves 5 ERC-20 tokens, pays the marketplace, and receives a newly minted NFT.
 
-Class wali minting marketplace banana hai. User 5 ERC-20 token approve karta hai, marketplace ko payment deta hai aur badlay mein naya NFT mint ho kar usay mil jata hai.
+## Use Case
 
-## Use case
-
-Kirdar mein user character NFT khareedta hai. Payment pehle token mein hoti hai, phir marketplace NFT mint karke buyer ko de deta hai. Is tarah payment aur NFT delivery aik hi transaction mein ho jati hai.
+In the Kirdar project, a user buys a character NFT with tokens. Payment and NFT delivery happen in one transaction: the marketplace takes the payment first and then mints the NFT for the buyer.
 
 ## Flow
 
-- Buyer marketplace ko 5 FAIZY ki approval deta hai.
-- Buyer `buyNFT` chalata hai.
-- Marketplace `transferFrom` se 5 FAIZY buyer se apne paas leta hai.
-- Marketplace NFT contract se naya NFT buyer ke naam mint karwata hai.
-- Test mein buyer ka token balance, marketplace ka token balance aur NFT ka owner check hota hai.
-- Approval na ho to NFT buy revert ho jata hai.
+- The buyer approves the marketplace to spend 5 FAIZY.
+- The buyer calls `buyNFT`.
+- The marketplace collects 5 FAIZY through `transferFrom`.
+- The marketplace asks the NFT contract to mint a new NFT for the buyer.
+- The test checks the buyer token balance, the marketplace token balance, and the NFT owner.
+- Buying without approval reverts.
 
 ## Files
 
-- `TokenToNFT.sol`, marketplace contract.
-- `FaizyToken.sol`, payment wala ERC-20 token.
-- `LearnERC721.sol`, mint hone wala NFT.
-- `TokenToNFT.t.sol`, Foundry test.
+- `src/TokenToNFT.sol`: marketplace contract.
+- `src/FaizyToken.sol`: ERC-20 payment token.
+- `src/LearnERC721.sol`: NFT contract.
+- `test/TokenToNFT.t.sol`: Foundry tests.
+- `script/deploy-marketplace.js`: deployment script for the clean version.
 
 ## Test
 
-Test mein 5 FAIZY de kar NFT buy hota hai, payment marketplace tak jati hai aur NFT ka owner buyer banta hai. Bina approval buy revert hota hai. `buyTokens` ka rate bhi check hota hai: 0.001 ETH par 100 FAIZY milte hain.
+The tests buy an NFT for 5 FAIZY, confirm that the payment reaches the marketplace, and confirm that the buyer becomes the NFT owner. Buying without approval reverts. The `buyTokens` rate is also checked: 0.001 ETH buys 100 FAIZY.
 
 Result: 3 passed, 0 failed.
 
-## Sepolia note
+## Sepolia Stage
 
-
-Us purani deployment mein `buyTokens` ka decimals bug tha. Is folder wala code theek hai aur test se prove hai, lekin is saaf version ko Sepolia par dobara deploy karna abhi baaki hai.
+An earlier marketplace was deployed on Sepolia, but that deployment had a decimals bug in `buyTokens`. The code in this folder is corrected and proven by tests. Deploying this clean version on Sepolia is still pending.

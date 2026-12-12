@@ -1,33 +1,33 @@
-# Assignment 4 — ERC-20 Token
+# Assignment 4: ERC-20 Token
 
-**Status: DONE, Foundry test pass**
+## Purpose
 
-## Maqsad
+This assignment creates a fungible token. Fungible means every token has the same value, in the same way that every 100-rupee note has the same face value.
 
-Fungible token banana hai. Fungible ka matlab hai ke har token aik jaisa hai, jaise 100 rupee ke note ki value har jagah 100 hi hoti hai.
+## Use Case
 
-## Use case
-
-Kisi app ya game ke andar apni currency chalani ho to ERC-20 token use hota hai. User token bhej sakta hai, aur kisi contract ko limited amount kharch karne ki permission bhi de sakta hai.
+An application or game can use an ERC-20 token as its internal currency. A user can transfer tokens and can also allow a contract to spend a limited amount.
 
 ## Flow
 
-- Owner `mint` se token banata hai.
-- User `transfer` se doosre wallet ko token bhejta hai.
-- User `approve` se spender ko limited amount ki permission deta hai.
-- Spender `transferFrom` se approved amount ke andar token bhejta hai.
-- Approved amount se zyada kharch karne ki koshish revert ho jati hai.
+- The owner creates tokens with `mint`.
+- A user sends tokens to another wallet with `transfer`.
+- A user grants a spender a limited allowance with `approve`.
+- The spender moves tokens within that allowance with `transferFrom`.
+- Trying to spend more than the approved amount reverts.
 
 ## Files
 
-- `FaizyToken.sol`, Faizy Token (FAIZY), OpenZeppelin ERC20 aur Ownable.
-- `FaizyToken.t.sol`, Foundry test.
-- `LearnERC20Only.sol` aur `LearnERC20Ownable.sol`, seekhne wali practice files.
+- `src/FaizyToken.sol`: Faizy Token (FAIZY), built with OpenZeppelin ERC20 and Ownable.
+- `test/FaizyToken.t.sol`: Foundry tests.
+- `src/LearnERC20Only.sol` and `src/LearnERC20Ownable.sol`: practice files.
 
 ## Test
 
-Test mein do wallets ke darmiyan transfer, approve ke baad limited transferFrom, allowance se zyada par revert aur ghalat bande ka mint revert check hota hai.
+The tests cover a transfer between two wallets, a limited `transferFrom` after approval, rejection above the allowance, and rejection when a non-owner tries to mint.
 
 Result: 4 passed, 0 failed.
 
-## Sepolia
+## Sepolia Stage
+
+The token was deployed on Sepolia during the earlier project work. No deployment identifiers are recorded in this README.

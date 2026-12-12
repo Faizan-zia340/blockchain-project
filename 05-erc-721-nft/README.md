@@ -1,32 +1,32 @@
-# Assignment 5 — ERC-721 NFT
+# Assignment 5: ERC-721 NFT
 
-**Status: DONE, Foundry test pass**
+## Purpose
 
-## Maqsad
+This assignment mints two NFTs with different token IDs, transfers one NFT to another wallet, and uses `ownerOf` to verify both owners.
 
-Do NFT mint karne hain jin ke token ID alag hon. Phir aik NFT doosre wallet ko transfer karke `ownerOf` se dono ke owner check karne hain.
+## Use Case
 
-## Use case
-
-Har NFT unique cheez ko show karta hai, jaise character, ticket, certificate ya digital art. Har NFT ka apna token ID hota hai, is liye aik NFT doosre se alag pehchana jata hai.
+Each NFT represents a unique item, such as a character, ticket, certificate, or piece of digital art. Its token ID separates it from every other NFT in the collection.
 
 ## Flow
 
-- Owner `mint` chalata hai aur har dafa naya token ID banta hai.
-- `ownerOf(tokenId)` batata hai ke is NFT ka malik kaun hai.
-- Malik `transferFrom` se NFT doosre wallet ko bhejta hai.
-- Transfer ke baad purana owner us NFT ka malik nahi rehta.
-- Bina permission koi aur NFT transfer kare to transaction revert ho jati hai.
+- The owner calls `mint`, and a new token ID is created each time.
+- `ownerOf(tokenId)` returns the owner of that NFT.
+- The owner sends the NFT to another wallet with `transferFrom`.
+- After the transfer, the previous owner no longer owns that NFT.
+- A transfer attempt without permission reverts.
 
 ## Files
 
-- `LearnERC721.sol`, Kirdar NFT contract. Is mein mint, transfer, approve, pause aur freeze bhi hai.
-- `LearnERC721.t.sol`, Foundry test.
+- `src/LearnERC721.sol`: Kirdar NFT contract with mint, transfer, approval, pause, and freeze features.
+- `test/LearnERC721.t.sol`: Foundry tests.
 
 ## Test
 
-Test mein token ID 1 aur 2 mint hote hain, token ID 1 doosre wallet ko transfer hota hai, dono ke owner check hote hain. Ghalat bande ka mint aur bina permission transfer bhi revert check hota hai.
+The tests mint token IDs 1 and 2, transfer token ID 1 to another wallet, and verify both owners. They also check that minting by a non-owner and transferring without permission revert.
 
 Result: 3 passed, 0 failed.
 
-## Sepolia
+## Sepolia Stage
+
+Earlier NFT versions were deployed on Sepolia during the project work. No deployment identifiers are recorded in this README.

@@ -1,33 +1,33 @@
-# Assignment 3 — Fund Me Contract
+# Assignment 3: Fund Me Contract
 
-**Status: DONE, Foundry test pass. Sepolia par purana version deployed hai.**
+## Purpose
 
-## Maqsad
+This assignment builds a crowdfunding contract. People contribute ETH, the contract records each contribution, and only the owner can withdraw the funds.
 
-Crowdfunding contract banana hai. Log ETH bhejte hain, contract har address ki contribution record karta hai aur sirf owner funds withdraw kar sakta hai.
+## Use Case
 
-## Use case
-
-Koi banda apne project ke liye paisay jama karna chahta hai. Log contract mein ETH bhejte hain. Rules code mein hain: minimum contribution se kam accept nahi hogi aur owner ke ilawa koi paisay nahi nikal sakta.
+A project creator collects ETH through a contract. The rules are enforced in code: contributions below the minimum are rejected, and nobody except the owner can withdraw.
 
 ## Flow
 
-- User `fund()` mein ETH bhejta hai.
-- Chainlink ETH/USD price feed se check hota hai ke contribution kam se kam 5 dollar ki hai.
-- Contract user ka address aur amount record kar leta hai.
-- Owner `withdraw()` chalata hai to saara ETH owner ko mil jata hai aur records saaf ho jate hain.
-- Owner ke ilawa koi withdraw kare to transaction revert ho jati hai.
+- A user sends ETH through `fund()`.
+- A Chainlink ETH/USD price feed checks that the contribution is worth at least 5 dollars.
+- The contract records the contributor and the amount.
+- When the owner calls `withdraw()`, all ETH goes to the owner and the contribution records are cleared.
+- A withdrawal attempt by anyone else reverts.
 
 ## Files
 
-- `FundMe.sol`, crowdfunding contract.
-- `PriceConverter.sol`, ETH ko dollar mein badalne wali library.
-- `FundMe.t.sol`, Foundry test. Test mein mock price feed use hota hai taake local test asal Chainlink feed par depend na kare.
+- `src/FundMe.sol`: crowdfunding contract.
+- `src/PriceConverter.sol`: library that converts ETH value to dollars.
+- `test/FundMe.t.sol`: Foundry tests using a mock price feed, so local tests do not depend on the live Chainlink feed.
 
 ## Test
 
-Test mein contribution record hona, minimum se kam par revert hona, ghalat bande ka withdraw revert hona aur owner ka withdraw kaam karna check hota hai.
+The tests cover recording a contribution, rejecting a contribution below the minimum, rejecting withdrawal by a non-owner, and allowing the owner to withdraw.
 
 Result: 3 passed, 0 failed.
 
-## Sepolia
+## Sepolia Stage
+
+An earlier version was deployed on Sepolia. That version had the price feed fixed inside the contract. The Foundry version receives the price feed through the constructor, which allows a mock feed in tests and the Chainlink feed on Sepolia.

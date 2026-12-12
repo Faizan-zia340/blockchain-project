@@ -1,33 +1,38 @@
-# Assignment 18 — Collateral-Backed Stablecoin
+# Assignment 18: Collateral-Backed Stablecoin
 
-**Status: DONE, Foundry test pass**
+## Purpose
 
-## Maqsad
+This assignment deposits collateral, values it with a price feed, mints a dollar-targeting stablecoin, and shows how a price drop affects the health factor and liquidation point.
 
-Collateral deposit karna hai, price feed se uski dollar value nikalni hai, dollar target wala DSC mint karna hai aur price girne par health factor aur liquidation point dikhana hai.
+## Use Case
 
-## Use case
-
-User apna WETH girvi rakh kar DSC leta hai. DSC ki value 1 dollar ke qareeb rakhni hai. Collateral ki value gir jaye to system user ki position ko unsafe samajhta hai aur liquidation ho sakti hai.
+A user locks WETH as collateral and receives DSC. DSC is designed to stay close to 1 dollar. If the collateral value falls too far, the position becomes unsafe and can be liquidated.
 
 ## Flow
 
-- User 1 WETH deposit karta hai.
-- Chainlink price feed ETH ki price 2000 dollar batata hai.
-- Engine collateral value 2000 dollar nikalta hai.
-- User DSC mint karta hai.
-- Health factor collateral ki aadhi value ko debt se divide karke banta hai.
-- Price girne par health factor girta hai.
-- Health factor 1 se neeche jaye to position liquidation ke liye khul jati hai.
+- A user deposits 1 WETH.
+- The Chainlink price feed reports an ETH price of 2000 dollars.
+- The engine values the collateral at 2000 dollars.
+- The user mints DSC.
+- The health factor is calculated from half of the collateral value divided by the debt.
+- A price drop lowers the health factor.
+- When the health factor falls below 1, the position can be liquidated.
 
-## Test result
+## Files
 
-1. Collateral value 1 WETH rakhi, price feed value 2000 dollar ayi, result PASS.
-2. Mint value 100 DSC rakhi, user ko 100 DSC mile, result PASS.
-3. Debt value 1000 DSC rakhi, health factor 1 aya, result PASS.
-4. Price value 1000 dollar kar di, health factor 0.5 ho gaya, result PASS.
-5. Price value 1500 dollar par liquidation ki, liquidator ko collateral mila aur health factor improve hua, result PASS.
+- `src/DSCEngine.sol`: collateral, minting, health factor, and liquidation logic.
+- `src/DecentralizedStableCoin.sol`: DSC token.
+- `src/libraries/OracleLib.sol`: price-feed safety checks.
+- `test/DSCEngine.t.sol`: Foundry tests.
+
+## Test Result
+
+1. Deposit 1 WETH with a feed price of 2000 dollars; the collateral value was 2000 dollars. Result: PASS.
+2. Mint 100 DSC; the user received 100 DSC. Result: PASS.
+3. Use 1000 DSC of debt; the health factor was 1. Result: PASS.
+4. Drop the price to 1000 dollars; the health factor became 0.5. Result: PASS.
+5. Liquidate at a price of 1500 dollars; the liquidator received collateral and the health factor improved. Result: PASS.
 
 Total: 3 passed, 0 failed.
 
-Patrick Collins ke full project tests pehle 50 passed, 0 failed bhi ho chuke hain.
+The full Patrick Collins project test suite also passed earlier with 50 passed and 0 failed.

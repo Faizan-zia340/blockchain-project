@@ -1,39 +1,38 @@
-# Assignment 16 — UUPS Upgradeable Proxy
+# Assignment 16: UUPS Upgradeable Proxy
 
-**Status: DONE, Foundry test pass**
+## Purpose
 
-## Maqsad
+This assignment deploys a counter behind a UUPS proxy, sets a value through the proxy, and upgrades to a second implementation that adds a function. The proxy must keep the same address and preserve the old value.
 
-Counter ko UUPS proxy ke peeche deploy karna hai, proxy se value set karni hai, phir doosri implementation par upgrade karke naya function add karna hai. Proxy address aur purani value same rehni chahiye.
+## Use Case
 
-## Use case
-
-Live contract mein bug fix ya naya feature add karna ho to user ko naya address nahi dena parta. Proxy address wahi rehta hai, peeche implementation badal jati hai aur data proxy mein safe rehta hai.
+A live contract may need a bug fix or a new feature without giving users a new address. The proxy address stays the same, the implementation changes behind it, and the data remains in the proxy.
 
 ## Flow
 
-- BoxV1 implementation deploy hoti hai.
-- ERC1967 proxy BoxV1 ke saath banta hai aur initialize value 42 milti hai.
-- User proxy se number 100 set karta hai.
-- Owner proxy ko BoxV2 implementation par upgrade karta hai.
-- Proxy address wahi rehta hai aur number bhi 100 rehta hai.
-- BoxV2 ka naya `increment` function number 101 kar deta hai.
-- Owner ke ilawa koi upgrade kare to revert hota hai.
+- The BoxV1 implementation is deployed.
+- An ERC1967 proxy is created with BoxV1 and initialized with the value 42.
+- A user sets the number to 100 through the proxy.
+- The owner upgrades the proxy to the BoxV2 implementation.
+- The proxy address stays the same, and the number remains 100.
+- The new BoxV2 `increment` function changes the number to 101.
+- An upgrade attempt by a non-owner reverts.
 
 ## Files
 
-- `BoxV1.sol`, pehli implementation.
-- `BoxV2.sol`, doosri implementation jismein `increment` naya hai.
-- `BoxUpgrade.t.sol`, Foundry test.
-- `uups-demo.js`, Anvil demo.
+- `src/BoxV1.sol`: first implementation.
+- `src/BoxV2.sol`: second implementation with the new `increment` function.
+- `src/ERC1967ProxyImport.sol`: proxy import helper.
+- `test/BoxUpgrade.t.sol`: Foundry tests.
+- `script/uups-demo.js`: Anvil demo.
 
-## Test result
+## Test Result
 
-1. Initialize value 42 rakhi, proxy number 42 hua, result PASS.
-2. Set value 100 rakhi, proxy number 100 hua, result PASS.
-3. BoxV2 par upgrade kiya, proxy address same raha, result PASS.
-4. Upgrade ke baad number check kiya, value 100 rahi, result PASS.
-5. Naya `increment` chalaya, number 101 hua, result PASS.
-6. Non-owner se upgrade try kiya, transaction revert hui, result PASS.
+1. Initialize with 42; the proxy number became 42. Result: PASS.
+2. Set the value to 100; the proxy number became 100. Result: PASS.
+3. Upgrade to BoxV2; the proxy address stayed the same. Result: PASS.
+4. Check the number after the upgrade; it remained 100. Result: PASS.
+5. Run the new `increment` function; the number became 101. Result: PASS.
+6. Try to upgrade as a non-owner; the transaction reverted. Result: PASS.
 
 Total: 2 passed, 0 failed.

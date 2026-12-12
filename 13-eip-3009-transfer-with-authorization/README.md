@@ -1,37 +1,35 @@
-# Assignment 13 — EIP-3009 Transfer With Authorization
+# Assignment 13: EIP-3009 Transfer With Authorization
 
-**Status: DONE, Sepolia transfer aur Foundry replay test pass**
+## Purpose
 
-## Maqsad
+This assignment lets a token holder sign the recipient, amount, validity window, and a unique nonce. A second wallet submits the authorization and pays gas. The authorization can be used only once.
 
-Token holder recipient, amount, validity window aur unique nonce sign kare. Doosra wallet authorization submit karke gas de. Authorization sirf aik dafa use ho.
+## Use Case
 
-## Use case
-
-User ke paas token hai lekin gas ke liye ETH nahi hai. Wo signed permission deta hai aur relayer transaction chain par submit kar deta hai. Isay gasless transfer kehte hain.
+A user may hold tokens but have no ETH for gas. The user signs a permission, and a relayer submits the transaction. This is a gasless transfer for the token holder.
 
 ## Flow
 
-- Holder from, to, value, validAfter, validBefore aur nonce sign karta hai.
-- Relayer `transferWithAuthorization` submit karta hai aur gas deta hai.
-- Contract time window, nonce, balance aur signature check karta hai.
-- Sab sahi ho to token transfer ho jata hai aur nonce used mark ho jata hai.
-- Wahi authorization dobara submit ho to revert ho jati hai.
-- Expired authorization aur changed amount bhi revert hote hain.
+- The holder signs `from`, `to`, `value`, `validAfter`, `validBefore`, and `nonce`.
+- The relayer submits `transferWithAuthorization` and pays gas.
+- The contract checks the time window, nonce, balance, and signature.
+- When every check passes, the tokens transfer and the nonce is marked as used.
+- Submitting the same authorization again reverts.
+- An expired authorization and a changed amount also revert.
 
 ## Files
 
-- `TransferWithAuthorizationToken.sol`, EIP-3009 demo token.
-- `TransferWithAuthorizationToken.t.sol`, Foundry test.
-- `eip3009-transfer.js`, Sepolia USDC transfer script.
+- `src/TransferWithAuthorizationToken.sol`: EIP-3009 demo token.
+- `test/TransferWithAuthorizationToken.t.sol`: Foundry tests.
+- `script/eip3009-transfer.js`: Sepolia USDC transfer script.
 
 ## Test
 
-Foundry test mein relayer authorization submit karta hai, balances check hote hain, replay revert hota hai, expired authorization revert hoti hai aur changed amount revert hota hai.
+The Foundry tests submit an authorization through a relayer, check balances, reject replay, reject an expired authorization, and reject a changed amount.
 
 Result: 3 passed, 0 failed.
 
-## Sepolia
+## Sepolia Stage
 
-- Amount: 1 USDC
-- Holder ne zero gas diya, relayer ne gas diya.
+- Amount: 1 USDC.
+- The holder paid zero gas, and the relayer paid the gas.

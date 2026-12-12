@@ -1,34 +1,32 @@
-# Assignment 1 — Blockchain Fundamentals
+# Assignment 1: Blockchain Fundamentals
 
-**Status: DONE (documentation)**
+## Purpose
 
-## Maqsad
+This assignment explains the journey of a Bitcoin payment, from wallet signing to block confirmation, and shows how Ethereum extends the model with smart contracts.
 
-Bitcoin payment ka safar samajhna hai: wallet se transaction banti hai, network usay check karta hai, miner usay block mein dalta hai aur phir payment confirmed hoti hai. Saath mein ye bhi samajhna hai ke Ethereum is model ko aagay kaise barhata hai.
+## Use Case
 
-## Use case
+One person sends Bitcoin to another person without a bank in the middle. The network checks that the sender owns the Bitcoin and has not already spent it elsewhere.
 
-Aik banda doosre bande ko Bitcoin bhejta hai. Bank beech mein nahi hota. Poora network check karta hai ke bhejne walay ke paas waqai wo Bitcoin hai aur wo pehle kahin aur kharch nahi ho chuka.
+## Bitcoin Payment Flow
 
-## Bitcoin payment ka flow
+- The wallet creates a transaction and signs it with the private key. The signature proves that the owner approved the payment.
+- The transaction is broadcast to network nodes.
+- Each node checks the signature, the available balance, and whether the same Bitcoin is being spent twice.
+- A miner collects valid transactions into a block.
+- The miner performs proof of work. This makes changing an old block difficult and expensive.
+- The block is added to the chain. As more blocks are added after it, the payment receives more confirmations.
 
-- Wallet transaction banata hai aur private key se sign karta hai. Sign karne ka matlab hai ke sirf asal owner ne payment approve ki hai.
-- Transaction network ke nodes tak jati hai.
-- Har node check karta hai ke signature sahi hai, bhejne walay ke paas balance hai aur wahi Bitcoin do jagah kharch nahi ho raha.
-- Miner sahi transactions ko aik block mein jama karta hai.
-- Miner proof of work karta hai. Is kaam ki wajah se purana block badalna bohat mushkil aur mehnga ho jata hai.
-- Block chain mein lag jata hai. Uske baad jitne naye blocks aate hain, payment utni hi zyada confirmed samjhi jati hai.
+## Roles of Nodes and Miners
 
-## Nodes aur miners ka kaam
+Nodes enforce the rules. They reject transactions with invalid signatures, insufficient balance, or a double spend.
 
-Node rules check karta hai. Ghalat signature, ghalat balance ya double spend wali transaction node accept nahi karta.
+Miners build blocks and use proof of work to add them to the chain. They receive a block reward and transaction fees for this work.
 
-Miner block banata hai aur proof of work karke usay chain mein lagata hai. Is kaam par miner ko reward aur transaction fees milti hain.
+## How Ethereum Differs
 
-## Ethereum ka farq
-
-Bitcoin ka asal kaam digital money transfer hai. Ethereum ne is model mein smart contracts add kiye. Smart contract blockchain par chalne wala code hai. Is se token, NFT, lottery, stablecoin aur bridge jaisi cheezen banti hain, jahan rules code mein likhe hote hain aur network un rules ko chalata hai.
+Bitcoin mainly transfers digital money. Ethereum adds smart contracts, which are programs that run on the blockchain. Tokens, NFTs, lotteries, stablecoins, and bridges can then follow rules written in code and enforced by the network.
 
 ## Result
 
-Is assignment mein code nahi hai. Ye baaki assignments ki bunyad hai: wallet, signature, node, block, confirmation aur smart contract ka concept.
+This assignment is documentation only and has no contract code. It introduces the wallet, signature, node, block, confirmation, and smart contract concepts used in the remaining assignments.
