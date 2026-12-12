@@ -51,6 +51,6 @@ Total: 2 passed, 0 failed.
 - Calling `performUpkeep()` before the interval or without players reverts.
 - The draw reverts if the prize transfer fails.
 
-## Pending stage
+## Sepolia stage
 
-The USDC and VRF parts have been completed on Sepolia, and completed draws returned the raffle to the open state. Earlier draws were started manually with `performUpkeep()`. Chainlink Automation registration is still pending. After registration, a draw must be started by Automation without a manual call, followed by VRF fulfillment, prize payment, and reopening of the next round.
+The USDC entry and Chainlink VRF parts have been completed on Sepolia, and completed draws returned the raffle to the open state. Chainlink Automation has now been registered for the raffle. A new 3 USDC entry was made after registration, the raffle remained open, and `checkUpkeep()` returned true. The Automation draw was delayed on the Chainlink side, so `performUpkeep()` was not called manually. The remaining proof is the Automation-started draw, followed by VRF fulfillment, prize payment, and reopening of the next round.
