@@ -1,36 +1,56 @@
 # Assignment 6: NFT Marketplace
 
-## Purpose
+This marketplace takes five ERC-20 tokens from a buyer and mints a new NFT to that buyer.
 
-This assignment builds a minting marketplace. A user approves 5 ERC-20 tokens, pays the marketplace, and receives a newly minted NFT.
+## What this contract does
 
-## Use Case
+- `TokenToNFT` checks the buyer token allowance before purchase.
+- `buyNFT()` collects five tokens and mints the NFT to the buyer.
+- `buyTokens()` sells marketplace token stock for ETH at the tested rate.
+- The marketplace must own the NFT contract so it can mint.
 
-In the Kirdar project, a user buys a character NFT with tokens. Payment and NFT delivery happen in one transaction: the marketplace takes the payment first and then mints the NFT for the buyer.
+## Use case
+
+A game or collection can sell character NFTs for its own ERC-20 token instead of ETH.
 
 ## Flow
 
-- The buyer approves the marketplace to spend 5 FAIZY.
-- The buyer calls `buyNFT`.
-- The marketplace collects 5 FAIZY through `transferFrom`.
-- The marketplace asks the NFT contract to mint a new NFT for the buyer.
-- The test checks the buyer token balance, the marketplace token balance, and the NFT owner.
-- Buying without approval reverts.
+- The buyer approves the marketplace to spend five tokens.
+- The buyer calls `buyNFT()`.
+- The marketplace receives five tokens.
+- A new NFT is minted to the buyer and ownership is checked with `ownerOf()`.
 
 ## Files
 
-- `src/TokenToNFT.sol`: marketplace contract.
-- `src/FaizyToken.sol`: ERC-20 payment token.
-- `src/LearnERC721.sol`: NFT contract.
+- `script/deploy-marketplace.js`: Sepolia deployment script.
+- `src/FaizyToken.sol`: ERC-20 token.
+- `src/LearnERC721.sol`: ERC-721 NFT contract.
+- `src/TokenToNFT.sol`: NFT marketplace contract.
 - `test/TokenToNFT.t.sol`: Foundry tests.
-- `script/deploy-marketplace.js`: deployment script for the clean version.
 
-## Test
+## Run
 
-The tests buy an NFT for 5 FAIZY, confirm that the payment reaches the marketplace, and confirm that the buyer becomes the NFT owner. Buying without approval reverts. The `buyTokens` rate is also checked: 0.001 ETH buys 100 FAIZY.
+```bash
+forge test
+node script/deploy-marketplace.js
+```
 
-Result: 3 passed, 0 failed.
+The deployment script reads `SEPOLIA_RPC_URL` and `PRIVATE_KEY` from the local environment.
 
-## Sepolia Stage
+## Test result
+
+- `testBuyNftWithFiveTokens`: PASS.
+- `testBuyNftWithoutApprovalReverts`: PASS.
+- `testBuyTokensRate`: PASS.
+
+Total: 3 passed, 0 failed.
+
+## When does it revert
+
+- Buying without enough token approval reverts.
+- Buying tokens without sending ETH reverts.
+- Owner-only withdrawal functions revert for other callers.
+
+## Pending stage
 
 An earlier marketplace was deployed on Sepolia, but that deployment had a decimals bug in `buyTokens`. The code in this folder is corrected and proven by tests. Deploying this clean version on Sepolia is still pending.

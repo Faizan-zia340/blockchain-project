@@ -1,33 +1,53 @@
 # Assignment 4: ERC-20 Token
 
-## Purpose
+This assignment creates a fungible token and shows transfers plus limited spending through approval.
 
-This assignment creates a fungible token. Fungible means every token has the same value, in the same way that every 100-rupee note has the same face value.
+## What this contract does
 
-## Use Case
+- `FaizyToken` is an ERC-20 token with owner-controlled minting.
+- `transfer()` sends tokens between wallets.
+- `approve()` gives a spender a limited allowance.
+- `transferFrom()` lets the spender move tokens only within that allowance.
 
-An application or game can use an ERC-20 token as its internal currency. A user can transfer tokens and can also allow a contract to spend a limited amount.
+## Use case
+
+An application or game can use the token as internal currency while letting contracts spend only an approved amount.
 
 ## Flow
 
-- The owner creates tokens with `mint`.
-- A user sends tokens to another wallet with `transfer`.
-- A user grants a spender a limited allowance with `approve`.
-- The spender moves tokens within that allowance with `transferFrom`.
-- Trying to spend more than the approved amount reverts.
+- The owner mints tokens.
+- A holder transfers tokens to another wallet.
+- The holder approves a spender for a limited amount.
+- The spender calls `transferFrom()` within the allowance.
 
 ## Files
 
-- `src/FaizyToken.sol`: Faizy Token (FAIZY), built with OpenZeppelin ERC20 and Ownable.
+- `src/FaizyToken.sol`: ERC-20 token.
+- `src/LearnERC20Only.sol`: ERC-20 practice contract.
+- `src/LearnERC20Ownable.sol`: ownable ERC-20 practice contract.
 - `test/FaizyToken.t.sol`: Foundry tests.
-- `src/LearnERC20Only.sol` and `src/LearnERC20Ownable.sol`: practice files.
 
-## Test
+## Run
 
-The tests cover a transfer between two wallets, a limited `transferFrom` after approval, rejection above the allowance, and rejection when a non-owner tries to mint.
+```bash
+forge test
+```
 
-Result: 4 passed, 0 failed.
+## Test result
 
-## Sepolia Stage
+- `testTransferBetweenWallets`: PASS.
+- `testApproveAndTransferFromLimitedAmount`: PASS.
+- `testTransferFromAboveAllowanceReverts`: PASS.
+- `testOnlyOwnerCanMint`: PASS.
 
-The token was deployed on Sepolia during the earlier project work. No deployment identifiers are recorded in this README.
+Total: 4 passed, 0 failed.
+
+## When does it revert
+
+- Spending above the approved allowance reverts.
+- Minting by a non-owner reverts.
+- Standard ERC-20 balance and allowance checks also revert invalid transfers.
+
+## Sepolia stage
+
+The token was deployed on Sepolia during the earlier project work. Deployment identifiers are not recorded in this README.

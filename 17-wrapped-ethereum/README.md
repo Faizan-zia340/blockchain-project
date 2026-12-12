@@ -1,36 +1,54 @@
 # Assignment 17: Wrapped Ethereum
 
-## Purpose
+This contract wraps ETH into an ERC-20 token at a one-to-one rate and unwraps it back to ETH.
 
-This assignment deposits ETH and mints the same amount of WETH. Part of the WETH is then burned to withdraw the same amount of ETH.
+## What this contract does
 
-## Use Case
+- `deposit()` mints one WETH for each ETH received.
+- Sending ETH directly also wraps it through the receive function.
+- `withdraw()` burns WETH and returns the same amount of ETH.
+- WETH supports ERC-20 transfers and allowances.
 
-ETH itself is not an ERC-20 token, while many DeFi contracts accept only ERC-20 tokens. WETH wraps ETH in ERC-20 form at a fixed rate of 1 ETH to 1 WETH.
+## Use case
+
+DeFi contracts that expect ERC-20 tokens can use WETH instead of native ETH.
 
 ## Flow
 
-- A user deposits ETH into the WETH contract.
-- The contract gives the user the same amount of WETH.
-- The user can transfer WETH like an ERC-20 token.
-- Withdrawal burns WETH and returns ETH.
-- Sending ETH directly triggers the receive function, which performs a deposit.
+- Deposit ETH to receive WETH.
+- Transfer or approve WETH like another ERC-20 token.
+- Withdraw part or all of the balance.
+- The contract burns the WETH and returns ETH.
 
 ## Files
 
+- `script/deploy-weth.js`: Sepolia deployment script.
 - `src/WETH9.sol`: wrapped ETH contract.
 - `test/WETH9.t.sol`: Foundry tests.
-- `script/deploy-weth.js`: Sepolia deployment script.
 
-## Test Result
+## Run
 
-1. Deposit 1 ETH; the WETH balance became 1. Result: PASS.
-2. Withdraw 0.4 ETH; the WETH balance became 0.6. Result: PASS.
-3. Transfer 0.25 WETH; the other user received 0.25 WETH. Result: PASS.
-4. Send 0.5 ETH directly; the WETH balance became 0.5. Result: PASS.
+```bash
+forge test
+node script/deploy-weth.js
+```
+
+The deployment script reads `SEPOLIA_RPC_URL` and `PRIVATE_KEY` from the local environment.
+
+## Test result
+
+- `testDeposit`: PASS.
+- `testWithdraw`: PASS.
+- `testTransfer`: PASS.
+- `testReceive`: PASS.
 
 Total: 4 passed, 0 failed.
 
-## Sepolia Stage
+## When does it revert
+
+- Withdrawing or transferring more than the balance reverts.
+- Spending above an allowance reverts.
+
+## Sepolia stage
 
 The contract was deployed on Sepolia and a deposit was completed. Deployment identifiers are not recorded in this README.

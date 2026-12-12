@@ -1,29 +1,48 @@
 # Assignment 11: EIP-191 Signed Data
 
-## Purpose
+This contract verifies plain-text wallet signatures by recovering the signer on-chain.
 
-This assignment signs a plain-text message with a wallet and verifies it in a contract by recovering the signer. Changing one word must make the signature fail to match the expected signer.
+## What this contract does
 
-## Use Case
+- It builds the EIP-191 prefixed hash for a message.
+- It splits a signature into its recovery values.
+- It recovers the signer address from the message and signature.
+- Changing the message changes the recovered result.
 
-A user can prove wallet ownership or log in by signing a message instead of sending a password. The contract recovers the signer from the signature and checks that the message came from the expected wallet.
+## Use case
+
+A user can prove control of a wallet by signing a login or approval message without sending a transaction.
 
 ## Flow
 
-- The message is plain text, such as `Hello Faizy`.
-- The wallet signs the message with the EIP-191 prefix, which includes the message length.
-- The contract rebuilds the same hash.
-- `ecrecover` extracts the signer from the signature.
-- The signature is valid when the recovered signer matches the expected signer.
-- Changing one word in the message makes the recovered signer fail to match.
+- The wallet signs the plain-text message.
+- The message and signature are passed to the contract.
+- The contract applies the EIP-191 prefix and recovers the signer.
+- The recovered signer is compared with the expected signer.
 
 ## Files
 
-- `src/EIP191Verify.sol`: verifies plain-text messages and message hashes.
+- `src/EIP191Verify.sol`: EIP-191 signature verification.
 - `test/EIP191Verify.t.sol`: Foundry tests.
 
-## Test
+## Run
 
-The tests cover the earlier message-hash vector, a plain-text wallet signature, signer recovery, and a changed word returning false during verification.
+```bash
+forge test
+```
 
-Result: 6 passed, 0 failed.
+## Test result
+
+- `testMessageHash`: PASS.
+- `testEthSignedMessageHash`: PASS.
+- `testVerifyTrue`: PASS.
+- `testRecoverSigner`: PASS.
+- `testPlainTextWalletSignature`: PASS.
+- `testChangedWordDoesNotVerify`: PASS.
+
+Total: 6 passed, 0 failed.
+
+## When does it revert
+
+- A signature with an invalid length reverts.
+- A changed word does not verify against the expected signer.

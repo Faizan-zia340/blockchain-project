@@ -1,34 +1,54 @@
 # Assignment 8: Foundry Development, Testing, and Deployment
 
-## Purpose
+This assignment shows the Foundry workflow from building and testing to scripted deployment and state reading.
 
-This assignment shows the full Foundry workflow: build a contract, run successful and reverting tests, deploy to Anvil, read state with Cast, and prepare the deployment script for a testnet.
+## What this contract does
 
-## Use Case
+- `FoundryDemo` stores a number and rejects zero.
+- Forge builds the contract and runs success and revert tests.
+- The deployment script deploys the demo contract.
+- Cast can read the deployed value from the chain.
 
-A contract should be checked locally before it is sent to a testnet. Foundry catches errors early, makes tests repeatable, and saves the deployment method in a script.
+## Use case
+
+A contract can be checked locally before testnet deployment, with repeatable tests and a saved deployment method.
 
 ## Flow
 
-- `forge build` compiles the contract.
-- `forge test` checks a successful call and a reverting call.
-- Anvil runs a local blockchain.
-- `forge script` broadcasts the deployment script to Anvil.
-- `cast call` reads state from the deployed contract.
-- The same script can run on Sepolia with a Sepolia RPC URL and a local private key.
+- Run `forge build` to compile.
+- Run `forge test` for the successful and reverting calls.
+- Start Anvil for a local chain.
+- Broadcast the deployment script.
+- Read `getNumber()` with Cast.
 
 ## Files
 
-- `src/FoundryDemo.sol`: small demo contract.
-- `test/FoundryDemo.t.sol`: success and revert tests.
 - `script/DeployFoundryDemo.s.sol`: deployment script.
+- `src/FoundryDemo.sol`: demo contract.
+- `test/FoundryDemo.t.sol`: success and revert tests.
 
-## Result
+## Run
 
-- Forge build passed.
-- Foundry tests: 2 passed, 0 failed.
-- Cast read `getNumber()` and returned 10.
+```bash
+forge test
+forge script script/DeployFoundryDemo.s.sol --rpc-url $SEPOLIA_RPC_URL --private-key $PRIVATE_KEY --broadcast
+```
 
-## Testnet Stage
+Set `SEPOLIA_RPC_URL` and `PRIVATE_KEY` in the local environment before broadcasting.
+
+## Test result
+
+- `testSuccessfulCall`: PASS.
+- `testRevertingCall`: PASS.
+
+Total: 2 passed, 0 failed.
+
+Forge build passed, and Cast read `getNumber()` as 10 during the local deployment check.
+
+## When does it revert
+
+- Calling `setNumber(0)` reverts with `FoundryDemo__ZeroNotAllowed`.
+
+## Pending stage
 
 The deployment script is ready for Sepolia. Running this demo script on Sepolia is still pending. Earlier Sepolia deployments used separate scripts for other assignments.

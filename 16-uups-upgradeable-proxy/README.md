@@ -1,38 +1,51 @@
 # Assignment 16: UUPS Upgradeable Proxy
 
-## Purpose
+This assignment upgrades a counter implementation while keeping the same proxy and stored value.
 
-This assignment deploys a counter behind a UUPS proxy, sets a value through the proxy, and upgrades to a second implementation that adds a function. The proxy must keep the same address and preserve the old value.
+## What this contract does
 
-## Use Case
+- `BoxV1` provides initialization and `setNumber()`.
+- The ERC1967 proxy stores the state.
+- `BoxV2` adds `increment()`.
+- Only the owner can authorize an upgrade.
 
-A live contract may need a bug fix or a new feature without giving users a new address. The proxy address stays the same, the implementation changes behind it, and the data remains in the proxy.
+## Use case
+
+An application can fix or extend logic without asking users to move to a new contract address.
 
 ## Flow
 
-- The BoxV1 implementation is deployed.
-- An ERC1967 proxy is created with BoxV1 and initialized with the value 42.
-- A user sets the number to 100 through the proxy.
-- The owner upgrades the proxy to the BoxV2 implementation.
-- The proxy address stays the same, and the number remains 100.
-- The new BoxV2 `increment` function changes the number to 101.
-- An upgrade attempt by a non-owner reverts.
+- Deploy `BoxV1` behind the proxy and initialize it.
+- Set a value through the proxy.
+- Upgrade the proxy to `BoxV2`.
+- Confirm the address and value stayed the same and `increment()` works.
 
 ## Files
 
+- `script/uups-demo.js`: local Anvil demo script.
 - `src/BoxV1.sol`: first implementation.
-- `src/BoxV2.sol`: second implementation with the new `increment` function.
+- `src/BoxV2.sol`: upgraded implementation.
 - `src/ERC1967ProxyImport.sol`: proxy import helper.
 - `test/BoxUpgrade.t.sol`: Foundry tests.
-- `script/uups-demo.js`: Anvil demo.
 
-## Test Result
+## Run
 
-1. Initialize with 42; the proxy number became 42. Result: PASS.
-2. Set the value to 100; the proxy number became 100. Result: PASS.
-3. Upgrade to BoxV2; the proxy address stayed the same. Result: PASS.
-4. Check the number after the upgrade; it remained 100. Result: PASS.
-5. Run the new `increment` function; the number became 101. Result: PASS.
-6. Try to upgrade as a non-owner; the transaction reverted. Result: PASS.
+```bash
+forge test
+forge build
+anvil
+node script/uups-demo.js
+```
+
+Run Anvil in a separate terminal before the demo script.
+
+## Test result
+
+- `testUpgradePreservesAddressAndValueAndAddsFunction`: PASS.
+- `testNonOwnerCannotUpgrade`: PASS.
 
 Total: 2 passed, 0 failed.
+
+## When does it revert
+
+- An upgrade attempt by a non-owner reverts.

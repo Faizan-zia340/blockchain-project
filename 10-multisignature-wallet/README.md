@@ -1,36 +1,51 @@
 # Assignment 10: Multisignature Wallet
 
-## Purpose
+This wallet requires two distinct owner approvals before a transaction can execute.
 
-This assignment builds a wallet with three owners. A payment executes only after two different owners approve it. One approval is not enough, and a payment can execute only once.
+## What this contract does
 
-## Use Case
+- Three owners are set when the wallet is deployed.
+- An owner submits a proposed transaction.
+- Owners confirm the proposal separately.
+- Execution is allowed only after the required confirmations and only once.
 
-Team or company funds should not be controlled by one person. A multisignature wallet releases funds only when the required owners agree, so one compromised account cannot move the funds alone.
+## Use case
+
+A team treasury can require shared approval before moving ETH or tokens.
 
 ## Flow
 
-- The wallet is created with three owners and a threshold of 2.
-- One owner submits a transaction.
-- Two different owners confirm the transaction.
-- Execution with only one confirmation reverts.
-- After two confirmations, execution sends the payment.
-- The same transaction cannot execute again.
-- The same owner cannot confirm twice.
-- A non-owner cannot submit or confirm a transaction.
+- An owner submits the recipient, value, and call data.
+- A second owner confirms the transaction.
+- Any owner executes it after the threshold is reached.
+- The wallet marks it executed so it cannot run again.
 
 ## Files
 
 - `src/SimpleMultiSigWallet.sol`: multisignature wallet.
-- `src/TestToken.sol`: small ERC-20 token used for the token payment test.
+- `src/TestToken.sol`: test ERC-20 token.
 - `test/SimpleMultiSigWallet.t.sol`: Foundry tests.
 
-## Test
+## Run
 
-The tests cover an ETH payment, a payment of 50 TEST tokens, rejection with one approval, rejection of a duplicate confirmation, single execution, and rejection of submission or confirmation by a non-owner.
+```bash
+forge test
+```
 
-Result: 6 passed, 0 failed.
+## Test result
 
-## Earlier Remix Test
+- `testEthTransfer`: PASS.
+- `testTokenTransfer50`: PASS.
+- `testOneApprovalIsNotEnough`: PASS.
+- `testSameOwnerCannotConfirmTwice`: PASS.
+- `testExecuteOnlyOnce`: PASS.
+- `testNonOwnerCannotSubmitOrConfirm`: PASS.
 
-The wallet was also tested earlier in Remix, where a 0.5 ETH payment executed after 2-of-3 confirmations.
+Total: 6 passed, 0 failed.
+
+## When does it revert
+
+- Submission or confirmation by a non-owner reverts.
+- The same owner cannot confirm twice.
+- Execution with fewer than two confirmations reverts.
+- Executing an already executed transaction reverts.

@@ -1,38 +1,51 @@
 # Assignment 18: Collateral-Backed Stablecoin
 
-## Purpose
+This stablecoin engine lets users mint DSC against collateral valued through a price feed.
 
-This assignment deposits collateral, values it with a price feed, mints a dollar-targeting stablecoin, and shows how a price drop affects the health factor and liquidation point.
+## What this contract does
 
-## Use Case
+- Users deposit collateral into `DSCEngine`.
+- The engine values collateral with a Chainlink price feed.
+- Users mint DSC while keeping a healthy collateral ratio.
+- Unsafe positions can be liquidated by another user.
 
-A user locks WETH as collateral and receives DSC. DSC is designed to stay close to 1 dollar. If the collateral value falls too far, the position becomes unsafe and can be liquidated.
+## Use case
+
+A borrower can receive a dollar-targeting token while keeping exposure to the deposited collateral asset.
 
 ## Flow
 
-- A user deposits 1 WETH.
-- The Chainlink price feed reports an ETH price of 2000 dollars.
-- The engine values the collateral at 2000 dollars.
-- The user mints DSC.
-- The health factor is calculated from half of the collateral value divided by the debt.
-- A price drop lowers the health factor.
-- When the health factor falls below 1, the position can be liquidated.
+- Deposit collateral.
+- Check its dollar value and the health factor.
+- Mint DSC within the safe limit.
+- If the collateral price falls too far, a liquidator repays debt and receives collateral with a bonus.
 
 ## Files
 
-- `src/DSCEngine.sol`: collateral, minting, health factor, and liquidation logic.
+- `src/DSCEngine.sol`: collateral and minting engine.
 - `src/DecentralizedStableCoin.sol`: DSC token.
-- `src/libraries/OracleLib.sol`: price-feed safety checks.
+- `src/libraries/OracleLib.sol`: stale price protection.
 - `test/DSCEngine.t.sol`: Foundry tests.
 
-## Test Result
+## Run
 
-1. Deposit 1 WETH with a feed price of 2000 dollars; the collateral value was 2000 dollars. Result: PASS.
-2. Mint 100 DSC; the user received 100 DSC. Result: PASS.
-3. Use 1000 DSC of debt; the health factor was 1. Result: PASS.
-4. Drop the price to 1000 dollars; the health factor became 0.5. Result: PASS.
-5. Liquidate at a price of 1500 dollars; the liquidator received collateral and the health factor improved. Result: PASS.
+```bash
+forge test
+```
+
+## Test result
+
+- `testDepositValueAndMint`: PASS.
+- `testPriceDropHealthFactorAndLiquidationPoint`: PASS.
+- `testLiquidationAfterPriceDrop`: PASS.
 
 Total: 3 passed, 0 failed.
 
 The full Patrick Collins project test suite also passed earlier with 50 passed and 0 failed.
+
+## When does it revert
+
+- Minting enough DSC to break the health factor reverts.
+- Zero amounts and unsupported collateral tokens revert.
+- Liquidating a healthy position reverts.
+- A stale price feed reverts through `OracleLib`.

@@ -1,33 +1,51 @@
 # Assignment 3: Fund Me Contract
 
-## Purpose
+This crowdfunding contract records ETH contributions and lets only the owner withdraw them.
 
-This assignment builds a crowdfunding contract. People contribute ETH, the contract records each contribution, and only the owner can withdraw the funds.
+## What this contract does
 
-## Use Case
+- `fund()` accepts ETH and records the contributor and amount.
+- A Chainlink ETH/USD price feed checks the contribution value.
+- `withdraw()` sends the contract balance to the owner and clears contribution records.
+- The price feed is supplied through the constructor so tests can use a mock feed.
 
-A project creator collects ETH through a contract. The rules are enforced in code: contributions below the minimum are rejected, and nobody except the owner can withdraw.
+## Use case
+
+A project creator can collect ETH through rules enforced by the contract instead of manually tracking contributors.
 
 ## Flow
 
-- A user sends ETH through `fund()`.
-- A Chainlink ETH/USD price feed checks that the contribution is worth at least 5 dollars.
-- The contract records the contributor and the amount.
-- When the owner calls `withdraw()`, all ETH goes to the owner and the contribution records are cleared.
-- A withdrawal attempt by anyone else reverts.
+- A user calls `fund()` with ETH.
+- The contract converts the amount to dollars through the price feed.
+- Contributions worth at least 5 dollars are recorded.
+- The owner calls `withdraw()` to collect the funds and clear the records.
 
 ## Files
 
 - `src/FundMe.sol`: crowdfunding contract.
-- `src/PriceConverter.sol`: library that converts ETH value to dollars.
-- `test/FundMe.t.sol`: Foundry tests using a mock price feed, so local tests do not depend on the live Chainlink feed.
+- `src/PriceConverter.sol`: ETH to dollar conversion library.
+- `test/FundMe.t.sol`: Foundry tests with a mock price feed.
 
-## Test
+## Run
 
-The tests cover recording a contribution, rejecting a contribution below the minimum, rejecting withdrawal by a non-owner, and allowing the owner to withdraw.
+```bash
+forge test
+```
 
-Result: 3 passed, 0 failed.
+## Test result
 
-## Sepolia Stage
+- `testFundRecordsContribution`: PASS.
+- `testFundBelowMinimumReverts`: PASS.
+- `testOnlyOwnerCanWithdraw`: PASS.
 
-An earlier version was deployed on Sepolia. That version had the price feed fixed inside the contract. The Foundry version receives the price feed through the constructor, which allows a mock feed in tests and the Chainlink feed on Sepolia.
+Total: 3 passed, 0 failed.
+
+## When does it revert
+
+- A contribution below the 5-dollar minimum reverts.
+- A withdrawal attempt by anyone other than the owner reverts with `FundMe__NotOwner`.
+- The withdrawal reverts if the ETH transfer to the owner fails.
+
+## Sepolia stage
+
+An earlier version was deployed on Sepolia with the price feed fixed inside the contract. The Foundry version receives the feed through the constructor, which allows a mock feed in tests and the Chainlink feed on Sepolia.

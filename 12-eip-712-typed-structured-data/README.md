@@ -1,30 +1,46 @@
 # Assignment 12: EIP-712 Typed Structured Data
 
-## Purpose
+This contract verifies a typed payment signature containing a recipient and amount.
 
-This assignment signs a payment message containing a recipient and an amount. The domain identifies the chain and verifying contract, and the signature is verified on-chain.
+## What this contract does
 
-## Use Case
+- The payment structure contains `recipient` and `amount`.
+- The EIP-712 domain identifies the application, chain, and verifying contract.
+- The contract recovers the signer from the typed-data digest.
+- Changing the recipient or amount invalidates the signature.
 
-A wallet should clearly show who will receive a payment and how much will be paid. EIP-712 gives every field a name and type, so the user does not sign a blind hash.
+## Use case
+
+A wallet can show readable payment fields before signing, reducing the risk of approving unclear data.
 
 ## Flow
 
-- The Payment struct contains `recipient` and `amount`.
-- The domain contains the application name, version, chain ID, and verifying contract.
-- The wallet signs the typed data formed from the domain and Payment struct.
-- The contract rebuilds the same digest and recovers the signer.
-- Changing the amount or recipient makes verification fail.
-- The domain prevents replay on another chain or through another contract.
+- Build the payment message with recipient and amount.
+- Sign it with the EIP-712 domain.
+- Pass the message fields and signature to the contract.
+- The contract recovers and compares the signer.
 
 ## Files
 
-- `src/EIP712Verify.sol`: verifies payment typed data.
+- `script/eip712-demo.js`: local Anvil demo script.
+- `src/EIP712Verify.sol`: EIP-712 payment verification.
 - `test/EIP712Verify.t.sol`: Foundry tests.
-- `script/eip712-demo.js`: Anvil deployment, signing, and verification demo.
 
-## Test
+## Run
 
-The tests cover a correct payment signature, a changed amount returning false, and a changed recipient returning false.
+```bash
+forge test
+forge build
+anvil
+node script/eip712-demo.js
+```
 
-Result: 3 passed, 0 failed.
+Run Anvil in a separate terminal before the demo script.
+
+## Test result
+
+- `testPaymentSignatureVerifies`: PASS.
+- `testChangedAmountDoesNotVerify`: PASS.
+- `testChangedRecipientDoesNotVerify`: PASS.
+
+Total: 3 passed, 0 failed.

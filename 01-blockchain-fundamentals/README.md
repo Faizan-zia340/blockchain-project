@@ -1,32 +1,41 @@
 # Assignment 1: Blockchain Fundamentals
 
-## Purpose
+This assignment traces a Bitcoin payment from wallet signing to block confirmation and explains how Ethereum adds smart contracts.
 
-This assignment explains the journey of a Bitcoin payment, from wallet signing to block confirmation, and shows how Ethereum extends the model with smart contracts.
+## What this assignment covers
 
-## Use Case
+- A wallet signs a transaction to prove that the owner approved the payment.
+- Nodes check the signature, available balance, and double spending.
+- Miners collect valid transactions and use proof of work to add a block.
+- Ethereum extends the transfer model with programs that run under network-enforced rules.
 
-One person sends Bitcoin to another person without a bank in the middle. The network checks that the sender owns the Bitcoin and has not already spent it elsewhere.
+## Use case
 
-## Bitcoin Payment Flow
+One person can send Bitcoin to another person without a bank checking or moving the payment.
 
-- The wallet creates a transaction and signs it with the private key. The signature proves that the owner approved the payment.
+## Flow
+
+- The wallet creates and signs the transaction.
 - The transaction is broadcast to network nodes.
-- Each node checks the signature, the available balance, and whether the same Bitcoin is being spent twice.
-- A miner collects valid transactions into a block.
-- The miner performs proof of work. This makes changing an old block difficult and expensive.
-- The block is added to the chain. As more blocks are added after it, the payment receives more confirmations.
+- Nodes validate it against the current chain state.
+- A miner includes it in a block and performs proof of work.
+- Later blocks add confirmations and make reversal harder.
 
-## Roles of Nodes and Miners
+## Files
 
-Nodes enforce the rules. They reject transactions with invalid signatures, insufficient balance, or a double spend.
+- `README.md`: theory documentation for this assignment.
 
-Miners build blocks and use proof of work to add them to the chain. They receive a block reward and transaction fees for this work.
+## Run
 
-## How Ethereum Differs
+This is a theory assignment, so there is no contract or test command to run.
 
-Bitcoin mainly transfers digital money. Ethereum adds smart contracts, which are programs that run on the blockchain. Tokens, NFTs, lotteries, stablecoins, and bridges can then follow rules written in code and enforced by the network.
+## Test result
 
-## Result
+No contract tests apply to this theory assignment. The result is the documented payment flow and the comparison with Ethereum smart contracts.
 
-This assignment is documentation only and has no contract code. It introduces the wallet, signature, node, block, confirmation, and smart contract concepts used in the remaining assignments.
+## Key points
+
+- Nodes enforce the rules and reject invalid transactions.
+- Miners order transactions into blocks and secure the chain with proof of work.
+- Confirmations show how deeply a payment is buried in the chain.
+- Smart contracts let Ethereum applications enforce token, lottery, stablecoin, and bridge rules in code.

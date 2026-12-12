@@ -1,43 +1,56 @@
 # Assignment 9: Decentralized Lottery
 
-## Purpose
+This lottery collects a 3 USDC entry fee and uses Chainlink VRF to select the winner.
 
-This assignment builds a lottery where the entry fee is paid in test USDC. After the entry period, Chainlink Automation should start the draw, Chainlink VRF should select the winner, the prize should be paid, and the next round should open.
+## What this contract does
 
-## Use Case
+- `enterRaffle()` records players who pay the entry fee.
+- `checkUpkeep()` reports when the draw interval has passed.
+- `performUpkeep()` requests randomness from Chainlink VRF.
+- The VRF callback pays the prize and opens the next round.
 
-The main fairness question in a lottery is whether the winner was selected honestly. Chainlink VRF provides randomness outside the contract owner's control. Chainlink Automation can start the draw when the entry period ends.
+## Use case
+
+A raffle can collect entry fees, choose a winner with verifiable randomness, and pay the prize through contract rules.
 
 ## Flow
 
-- A player approves USDC spending.
-- `enterRaffle` collects the entry fee into the contract.
-- After the entry period, `checkUpkeep` returns true.
-- Automation calls `performUpkeep`, and the contract enters the CALCULATING state.
+- Players enter with 3 USDC.
+- The entry interval passes.
+- Automation or another caller starts `performUpkeep()`.
 - Chainlink VRF returns a random word.
-- The contract selects a winner from the random word.
-- The winner receives all USDC held by the contract.
-- The player list is cleared, the state returns to OPEN, and the next round can begin.
+- The contract selects and pays the winner, then opens the next round.
 
 ## Files
 
-- `src/USDCRaffle.sol`: USDC lottery contract that follows the Chainlink Automation interface.
-- `test/USDCRaffle.t.sol`: Foundry tests.
-- `src/Raffle.sol`: ETH version of the raffle.
-- `script/register-automation.js`: script for registering the Automation upkeep on Sepolia.
+- `script/register-automation.js`: Chainlink Automation registration script.
+- `src/Raffle.sol`: earlier ETH raffle contract.
+- `src/USDCRaffle.sol`: USDC lottery contract.
+- `test/USDCRaffle.t.sol`: Foundry tests with mock USDC and VRF.
 
-## Test
+## Run
 
-The tests enter a player with 3 USDC, check that upkeep is false before the interval and true after it, start the draw, fulfill it with a mock VRF coordinator, pay the prize, reopen the round, and enter the next round. Calling `performUpkeep` too early also reverts.
+```bash
+forge test
+node script/register-automation.js
+```
 
-Result: 2 passed, 0 failed.
+The registration script reads `SEPOLIA_RPC_URL`, `PRIVATE_KEY`, and `RAFFLE_ADDRESS` from the local environment.
 
-## Sepolia Stage
+## Test result
 
-- Entry fee: 3 USDC.
-- The USDC and VRF parts have been completed on Sepolia, and completed draws returned the raffle to the OPEN state.
-- Earlier draws were started manually with `performUpkeep`.
+- `testEnterDrawPayoutAndNextRound`: PASS.
+- `testPerformUpkeepRevertsBeforeTime`: PASS.
 
-## Pending Stage
+Total: 2 passed, 0 failed.
 
-Chainlink Automation registration is still pending. After registration, a draw must be started by Automation without a manual `performUpkeep` call, followed by VRF fulfillment, prize payment, and reopening of the next round.
+## When does it revert
+
+- Entering while the raffle is not open reverts.
+- Entering with less than the entry fee reverts.
+- Calling `performUpkeep()` before the interval or without players reverts.
+- The draw reverts if the prize transfer fails.
+
+## Pending stage
+
+The USDC and VRF parts have been completed on Sepolia, and completed draws returned the raffle to the open state. Earlier draws were started manually with `performUpkeep()`. Chainlink Automation registration is still pending. After registration, a draw must be started by Automation without a manual call, followed by VRF fulfillment, prize payment, and reopening of the next round.

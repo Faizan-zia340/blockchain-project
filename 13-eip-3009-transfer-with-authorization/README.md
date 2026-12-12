@@ -1,35 +1,55 @@
 # Assignment 13: EIP-3009 Transfer With Authorization
 
-## Purpose
+This assignment lets a holder sign a token transfer while a relayer submits it and pays gas.
 
-This assignment lets a token holder sign the recipient, amount, validity window, and a unique nonce. A second wallet submits the authorization and pays gas. The authorization can be used only once.
+## What this contract does
 
-## Use Case
+- The authorization contains the recipient, amount, validity window, and unique nonce.
+- The token verifies the holder signature on-chain.
+- A relayer can submit the signed authorization.
+- Each nonce can be used only once.
 
-A user may hold tokens but have no ETH for gas. The user signs a permission, and a relayer submits the transaction. This is a gasless transfer for the token holder.
+## Use case
+
+A user can authorize a payment without holding ETH for gas, while another wallet submits the transaction.
 
 ## Flow
 
-- The holder signs `from`, `to`, `value`, `validAfter`, `validBefore`, and `nonce`.
-- The relayer submits `transferWithAuthorization` and pays gas.
-- The contract checks the time window, nonce, balance, and signature.
-- When every check passes, the tokens transfer and the nonce is marked as used.
-- Submitting the same authorization again reverts.
-- An expired authorization and a changed amount also revert.
+- The holder signs the transfer authorization off-chain.
+- The relayer submits it before expiry.
+- The token checks the signature, time window, balance, and nonce.
+- Tokens move and the nonce is marked as used.
 
 ## Files
 
+- `script/eip3009-transfer.js`: Sepolia transfer script.
 - `src/TransferWithAuthorizationToken.sol`: EIP-3009 demo token.
 - `test/TransferWithAuthorizationToken.t.sol`: Foundry tests.
-- `script/eip3009-transfer.js`: Sepolia USDC transfer script.
 
-## Test
+## Run
 
-The Foundry tests submit an authorization through a relayer, check balances, reject replay, reject an expired authorization, and reject a changed amount.
+```bash
+forge test
+node script/eip3009-transfer.js
+```
 
-Result: 3 passed, 0 failed.
+The script reads `SEPOLIA_RPC_URL`, `HOLDER_PRIVATE_KEY`, `RELAYER_PRIVATE_KEY`, and `RECIPIENT_ADDRESS` from the local environment.
 
-## Sepolia Stage
+## Test result
 
-- Amount: 1 USDC.
-- The holder paid zero gas, and the relayer paid the gas.
+- `testRelayerSubmitsAndAuthorizationWorksOnce`: PASS.
+- `testExpiredAuthorizationReverts`: PASS.
+- `testChangedAmountReverts`: PASS.
+
+Total: 3 passed, 0 failed.
+
+## When does it revert
+
+- Reusing the same authorization reverts.
+- Submitting after expiry or before the validity start reverts.
+- Changing the amount or another signed field makes the signature invalid.
+- Insufficient token balance reverts.
+
+## Sepolia stage
+
+A 1 USDC transfer was completed on Sepolia. The holder paid zero gas and the relayer paid the gas. Deployment and transaction identifiers are not recorded in this README.

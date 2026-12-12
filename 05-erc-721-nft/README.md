@@ -1,32 +1,49 @@
 # Assignment 5: ERC-721 NFT
 
-## Purpose
+This assignment mints distinct NFTs, transfers one, and checks ownership with `ownerOf()`.
 
-This assignment mints two NFTs with different token IDs, transfers one NFT to another wallet, and uses `ownerOf` to verify both owners.
+## What this contract does
 
-## Use Case
+- `LearnERC721` gives every token a distinct token ID.
+- Only the contract owner can mint.
+- `ownerOf()` returns the current owner of a token ID.
+- Transfers require ownership or operator approval.
 
-Each NFT represents a unique item, such as a character, ticket, certificate, or piece of digital art. Its token ID separates it from every other NFT in the collection.
+## Use case
+
+A collection can represent unique items such as characters, tickets, or certificates.
 
 ## Flow
 
-- The owner calls `mint`, and a new token ID is created each time.
-- `ownerOf(tokenId)` returns the owner of that NFT.
-- The owner sends the NFT to another wallet with `transferFrom`.
-- After the transfer, the previous owner no longer owns that NFT.
-- A transfer attempt without permission reverts.
+- The owner mints token IDs 1 and 2.
+- The first token is transferred to another wallet.
+- `ownerOf()` confirms the new owner of token 1 and the unchanged owner of token 2.
 
 ## Files
 
-- `src/LearnERC721.sol`: Kirdar NFT contract with mint, transfer, approval, pause, and freeze features.
+- `src/LearnERC721.sol`: ERC-721 NFT contract.
 - `test/LearnERC721.t.sol`: Foundry tests.
 
-## Test
+## Run
 
-The tests mint token IDs 1 and 2, transfer token ID 1 to another wallet, and verify both owners. They also check that minting by a non-owner and transferring without permission revert.
+```bash
+forge test
+```
 
-Result: 3 passed, 0 failed.
+## Test result
 
-## Sepolia Stage
+- `testMintTwoDistinctNftsAndTransferOne`: PASS.
+- `testOnlyOwnerCanMint`: PASS.
+- `testUnauthorizedTransferReverts`: PASS.
 
-Earlier NFT versions were deployed on Sepolia during the project work. No deployment identifiers are recorded in this README.
+Total: 3 passed, 0 failed.
+
+## When does it revert
+
+- Minting by a non-owner reverts.
+- A transfer by someone who is neither the owner nor an approved operator reverts.
+- Minting or transferring to the zero address reverts.
+
+## Sepolia stage
+
+Earlier NFT versions were deployed on Sepolia during the project work. Deployment identifiers are not recorded in this README.

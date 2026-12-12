@@ -1,28 +1,42 @@
 # Assignment 2: Solidity Programming
 
-## Purpose
+This contract stores a value, lets a user update it, and emits an event when it changes.
 
-This assignment builds a small contract that stores a value, lets a user update it, and emits an event when it changes. It also explains the difference between reading state and sending a transaction.
+## What this contract does
 
-## Use Case
+- `ValueStore` starts with an initial value supplied at deployment.
+- `getValue()` reads the stored value.
+- `updateValue()` changes the value and emits `ValueUpdated`.
+- The practice files cover Solidity types and enums.
 
-An application setting or counter can be stored on-chain. When the value changes, an event lets a frontend learn that new data is available.
+## Use case
+
+An application setting or counter can be stored on-chain, and an event can tell a frontend when the value changes.
 
 ## Flow
 
-- The contract receives an initial value when it is deployed.
-- `getValue()` reads state. A read does not change the blockchain and does not require a transaction.
-- `updateValue(newValue)` sends a transaction. It changes state, uses gas, and emits `ValueUpdated`.
-- The event contains the user, the previous value, and the new value.
+- Deploy the contract with an initial value.
+- Read the value with `getValue()` without sending a transaction.
+- Call `updateValue()` in a transaction to change state.
+- Use the `ValueUpdated` event to observe the user, previous value, and new value.
 
 ## Files
 
-- `src/ValueStore.sol`: the main assignment contract.
+- `src/IntegerTypes.sol`: integer types practice.
+- `src/LearnEnum.sol`: enum practice.
+- `src/LearnTypes.sol`: Solidity types practice.
+- `src/ValueStore.sol`: main value-storage contract.
 - `test/ValueStore.t.sol`: Foundry tests.
-- `src/LearnTypes.sol`, `src/IntegerTypes.sol`, and `src/LearnEnum.sol`: Solidity basics practice files.
 
-## Test
+## Run
 
-The tests check the initial value, update the value from 10 to 42, and verify the emitted event.
+```bash
+forge test
+```
 
-Result: 2 passed, 0 failed.
+## Test result
+
+- `testInitialValue`: PASS.
+- `testUpdateValueEmitsEvent`: PASS.
+
+Total: 2 passed, 0 failed.

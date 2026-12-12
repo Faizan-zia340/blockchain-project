@@ -1,36 +1,55 @@
 # Assignment 7: Factory Contract
 
-## Purpose
+This factory creates an ERC-20 token, an NFT collection, and a marketplace in one transaction.
 
-This assignment builds a factory that deploys a new ERC-20 token, NFT collection, and marketplace in one transaction. The factory also records each project so its creator can find it later.
+## What this contract does
 
-## Use Case
+- `createProject()` deploys the token, NFT collection, and shop together.
+- The factory records each project under its creator.
+- The shop receives token stock and ownership of the NFT collection.
+- Creator lookup functions return the recorded project contracts.
 
-A creator wants to launch a project similar to Kirdar without deploying three contracts separately. One factory call prepares the token, NFT collection, and shop.
+## Use case
+
+A creator can launch a complete token and NFT shop without deploying and wiring each contract manually.
 
 ## Flow
 
-- The creator provides the token name, symbol, supply, shop stock, NFT name, NFT symbol, and NFT price.
-- The factory deploys the token, NFT collection, and marketplace.
-- The shop receives its token stock, and the remaining tokens go to the creator.
-- NFT ownership goes to the marketplace so the shop can mint NFTs.
-- Token and marketplace ownership go to the creator.
-- The factory records the creator and the project contracts.
-- The creator can read the recorded project through `getCreatorProject`.
+- A creator calls `createProject()` with the project settings.
+- The factory deploys and connects the three contracts.
+- The creator record stores the token, NFT, and shop.
+- A buyer can use the created shop to purchase an NFT.
 
 ## Files
 
-- `src/KirdarFactory.sol`: factory contract, including ProjectToken, ProjectNFT, and ProjectShop.
-- `src/FaizyToken.sol`, `src/LearnERC721.sol`, and `src/TokenToNFT.sol`: project contracts used by the marketplace design.
+- `script/deploy-factory.js`: Sepolia deployment script.
+- `src/FaizyToken.sol`: ERC-20 token.
+- `src/KirdarFactory.sol`: project factory contract.
+- `src/LearnERC721.sol`: ERC-721 NFT contract.
+- `src/TokenToNFT.sol`: NFT marketplace contract.
 - `test/KirdarFactory.t.sol`: Foundry tests.
-- `script/deploy-factory.js`: deployment script.
 
-## Test
+## Run
 
-The tests create a project in one transaction, verify the creator record, shop stock, creator balance, and ownership, and then buy an NFT through the created shop.
+```bash
+forge test
+node script/deploy-factory.js
+```
 
-Result: 2 passed, 0 failed.
+The deployment script reads `SEPOLIA_RPC_URL` and `PRIVATE_KEY` from the local environment.
 
-## Sepolia Stage
+## Test result
+
+- `testCreateProjectRecordsAddressesForCreator`: PASS.
+- `testCreatedShopCanSellNft`: PASS.
+
+Total: 2 passed, 0 failed.
+
+## When does it revert
+
+- Invalid token or NFT operations inside a created project revert under their own contract rules.
+- A purchase through the shop reverts without enough token approval.
+
+## Pending stage
 
 An earlier factory version was tested in a local virtual machine. Deploying this clean version on Sepolia and creating a project through it are still pending.
