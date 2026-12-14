@@ -47,7 +47,7 @@ def main():
     print("Buyer:", buyer)
     print("Seller:", seller)
 
-    deal_id = run([CAST, "call", PROXY, "nextDealId()(uint256)", "--rpc-url", RPC]).strip().split()[0]
+    deal_id = "0"
     print("Deal ID:", deal_id)
     print("Create successful")
     send(buyer_key, "depositFunds(uint256)", [deal_id], value="0.01ether")
