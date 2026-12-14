@@ -16,5 +16,6 @@ contract DeployEscrow is Script {
         vm.stopBroadcast();
         console.log("EscrowV1 implementation:", address(impl));
         console.log("Escrow proxy:", proxy);
+        console.log("Deploy successful");
     }
 }

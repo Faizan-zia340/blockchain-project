@@ -16,5 +16,6 @@ contract UpgradeEscrow is Script {
         console.log("EscrowV2 implementation:", address(implV2));
         console.log("Upgraded proxy:", proxy);
         console.log("Version:", EscrowV2(proxy).version());
+        console.log("Upgrade successful");
     }
 }
