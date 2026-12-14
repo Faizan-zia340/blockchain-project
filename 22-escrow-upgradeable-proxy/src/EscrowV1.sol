@@ -17,7 +17,7 @@ contract EscrowV1 is Initializable, UUPSUpgradeable, OwnableUpgradeable, Reentra
         Status status;
     }
 
-    uint256 public nextDealId = 1;
+    uint256 public nextDealId;
     mapping(uint256 => Deal) public deals;
 
     event EscrowCreated(uint256 indexed dealId, address indexed buyer, address indexed seller, address arbitrator, uint256 amount);
@@ -33,6 +33,8 @@ contract EscrowV1 is Initializable, UUPSUpgradeable, OwnableUpgradeable, Reentra
 
     function initialize(address initialOwner) external initializer {
         __Ownable_init(initialOwner);
+        nextDealId = 1;
+        nextDealId = 1;
     }
 
     function _authorizeUpgrade(address) internal override onlyOwner {}

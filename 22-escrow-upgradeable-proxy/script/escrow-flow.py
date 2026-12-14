@@ -47,15 +47,17 @@ def main():
     print("Buyer:", buyer)
     print("Seller:", seller)
 
+    deal_id = run([CAST, "call", PROXY, "nextDealId()(uint256)", "--rpc-url", RPC]).strip().split()[0]
+    print("Deal ID:", deal_id)
     send(buyer_key, "createEscrow(address,address,uint256)", [seller, ARBITRATOR, "10000000000000000"])
     print("Create successful")
-    send(buyer_key, "depositFunds(uint256)", ["1"], value="0.01ether")
+    send(buyer_key, "depositFunds(uint256)", [deal_id], value="0.01ether")
     print("Deposit successful")
-    send(seller_key, "acceptEscrow(uint256)", ["1"])
+    send(seller_key, "acceptEscrow(uint256)", [deal_id])
     print("Accept successful")
-    send(buyer_key, "releaseFunds(uint256)", ["1"])
+    send(buyer_key, "releaseFunds(uint256)", [deal_id])
     print("Release successful")
-    run([CAST, "call", PROXY, "getDeal(uint256)(address,address,address,uint256,uint8)", "1", "--rpc-url", RPC])
+    run([CAST, "call", PROXY, "getDeal(uint256)(address,address,address,uint256,uint8)", deal_id, "--rpc-url", RPC])
     print("Escrow deal successful")
 
     output = run([FORGE, "create", "src/EscrowV2.sol:EscrowV2", "--rpc-url", RPC, "--private-key", buyer_key, "--broadcast"])
