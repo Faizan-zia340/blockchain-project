@@ -27,3 +27,4 @@ This repository follows the 21-assignment PDF list. Each assignment uses Foundry
 | 19 | [Custom stablecoin - minting fee and UUPS upgrade](19-custom-stablecoin/) |
 | 20 | [Chainlink CCIP token bridge](20-chainlink-ccip-token-bridge/) |
 | 21 | [Custom cross-chain bridge](21-custom-cross-chain-bridge/) |
+| 22 | [Escrow smart contract using upgradeable proxy](22-escrow-upgradeable-proxy/) |
