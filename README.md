@@ -1,8 +1,8 @@
 # SMIT Blockchain Assignments
 
-Final year BSCS student at FUUAST Karachi. SMIT course in Blockchain and Smart Contract Development.
+## Overview
 
-This repository follows the assignment list from the course. Each assignment uses Foundry and carries its own README with purpose, flow, files and test result.
+Smart contracts in Solidity, built and tested with Foundry. Tokens, NFTs, a marketplace, multisig wallet, upgradeable proxies, stablecoins, cross chain bridges and an escrow contract. Each folder is one assignment with its own README and test result.
 
 | # | Assignment |
 |---|---|
