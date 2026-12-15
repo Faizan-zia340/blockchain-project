@@ -1,11 +1,20 @@
-# Blockchain course work
+# ⛓ Blockchain course work
 
-Ye repo mere SMIT blockchain course ka record hai. Har folder ek assignment hai, aur har assignment ke andar usi ka README hai jismein likha hai ke contract kya karta hai aur test ka result kya aya.
+`SMIT · Blockchain and Smart Contract Development · Foundry`
 
-Shuruaat bunyaad se hui thi. Pehle blockchain aur Solidity ki samajh, phir Fund Me, phir ERC20 token aur ERC721 NFT. Us ke baad marketplace aur factory pattern aya.
+Ye repo mere course ka record hai. Har folder ek assignment hai, aur har assignment ke andar usi ka README hai.
 
-Beech wala hissa mushkil tha. Lottery mein Chainlink VRF, multisig wallet, phir EIP 191, EIP 712 aur EIP 3009 par signature wale kaam. Low level call aur delegatecall ne samjhaya ke contract ke andar asal mein hota kya hai.
+### Bunyad
+`01` Blockchain fundamentals &nbsp; `02` Solidity &nbsp; `03` Fund Me &nbsp; `04` ERC20 &nbsp; `05` ERC721 &nbsp; `06` NFT marketplace &nbsp; `07` Factory
 
-Aakhri assignments bare thay. UUPS proxy se contract upgrade karna, WETH, collateral wala stablecoin, apna stablecoin jis mein minting fee hai, Chainlink CCIP bridge aur apna cross chain bridge. Sab se aakhir mein escrow contract banaya jo upgradeable proxy par hai aur Sepolia par chal kar dikhaya.
+### Beech wala hissa
+`08` Foundry testing &nbsp; `09` Lottery VRF &nbsp; `10` Multisig &nbsp; `11` EIP 191 &nbsp; `12` EIP 712 &nbsp; `13` EIP 3009 &nbsp; `14` Low level call &nbsp; `15` Delegatecall
 
-Saara kaam Foundry se test hua hai. Folder kholo, README parho, test chala kar khud dekh lo.
+### Bare kaam
+`16` UUPS proxy &nbsp; `17` WETH &nbsp; `18` Collateral stablecoin &nbsp; `19` Apna stablecoin &nbsp; `20` CCIP bridge &nbsp; `21` Cross chain bridge &nbsp; `22` Escrow proxy
+
+---
+
+Sab se aakhir wala escrow contract Sepolia par chal kar dikhaya tha. Saara kaam Foundry se test hua hai.
+
+Folder kholo, README parho, test chala kar khud dekh lo.
