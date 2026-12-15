@@ -1,20 +1,30 @@
-# ⛓ Blockchain course work
+# SMIT Blockchain Assignments
 
-`SMIT · Blockchain and Smart Contract Development · Foundry`
+Final year BSCS student at FUUAST Karachi. SMIT course in Blockchain and Smart Contract Development.
 
-Ye repo mere course ka record hai. Har folder ek assignment hai, aur har assignment ke andar usi ka README hai.
+This repository follows the assignment list from the course. Each assignment uses Foundry and carries its own README with purpose, flow, files and test result.
 
-### Bunyad
-`01` Blockchain fundamentals &nbsp; `02` Solidity &nbsp; `03` Fund Me &nbsp; `04` ERC20 &nbsp; `05` ERC721 &nbsp; `06` NFT marketplace &nbsp; `07` Factory
-
-### Beech wala hissa
-`08` Foundry testing &nbsp; `09` Lottery VRF &nbsp; `10` Multisig &nbsp; `11` EIP 191 &nbsp; `12` EIP 712 &nbsp; `13` EIP 3009 &nbsp; `14` Low level call &nbsp; `15` Delegatecall
-
-### Bare kaam
-`16` UUPS proxy &nbsp; `17` WETH &nbsp; `18` Collateral stablecoin &nbsp; `19` Apna stablecoin &nbsp; `20` CCIP bridge &nbsp; `21` Cross chain bridge &nbsp; `22` Escrow proxy
-
----
-
-Sab se aakhir wala escrow contract Sepolia par chal kar dikhaya tha. Saara kaam Foundry se test hua hai.
-
-Folder kholo, README parho, test chala kar khud dekh lo.
+| # | Assignment |
+|---|---|
+| 01 | [Blockchain fundamentals](01-blockchain-fundamentals/) |
+| 02 | [Solidity programming](02-solidity-programming/) |
+| 03 | [Fund Me contract](03-fund-me-contract/) |
+| 04 | [ERC20 token](04-erc-20-token/) |
+| 05 | [ERC721 NFT](05-erc-721-nft/) |
+| 06 | [NFT marketplace](06-nft-marketplace/) |
+| 07 | [Factory contract](07-factory-contract/) |
+| 08 | [Foundry development, testing and deployment](08-foundry-development-testing-deployment/) |
+| 09 | [Decentralized lottery](09-decentralized-lottery/) |
+| 10 | [Multisignature wallet](10-multisignature-wallet/) |
+| 11 | [EIP 191 signed data](11-eip-191-signed-data/) |
+| 12 | [EIP 712 typed structured data](12-eip-712-typed-structured-data/) |
+| 13 | [EIP 3009 transfer with authorization](13-eip-3009-transfer-with-authorization/) |
+| 14 | [Low level call](14-low-level-call/) |
+| 15 | [Delegate call](15-delegate-call/) |
+| 16 | [UUPS upgradeable proxy](16-uups-upgradeable-proxy/) |
+| 17 | [Wrapped Ethereum](17-wrapped-ethereum/) |
+| 18 | [Collateral backed stablecoin](18-collateral-backed-stablecoin/) |
+| 19 | [Custom stablecoin with minting fee and UUPS upgrade](19-custom-stablecoin/) |
+| 20 | [Chainlink CCIP token bridge](20-chainlink-ccip-token-bridge/) |
+| 21 | [Custom cross chain bridge](21-custom-cross-chain-bridge/) |
+| 22 | [Escrow smart contract using upgradeable proxy](22-escrow-upgradeable-proxy/) |
